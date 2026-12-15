@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+<defs><style>
+.t{font-family:Arial,sans-serif;fill:#172033}.h{font-size:30px;font-weight:700}.s{font-size:20px}.sm{font-size:16px}.box{stroke:#334155;stroke-width:2;rx:18}.arr{stroke:#475569;stroke-width:4;fill:none;marker-end:url(#m)}
+</style><marker id="m" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 z" fill="#475569"/></marker></defs>
+<rect width="1200" height="760" fill="#f8fafc"/>
+<text x="600" y="58" text-anchor="middle" class="t h">TERRAGUARD3D – QUY TRÌNH NGƯỜI 2</text>
+<text x="600" y="92" text-anchor="middle" class="t sm">Trà Leng • QGIS Desktop • Không sử dụng SQL</text>
+<rect x="65" y="145" width="300" height="125" fill="#dbeafe" class="box"/>
+<text x="215" y="185" text-anchor="middle" class="t h">NGƯỜI 1</text><text x="215" y="222" text-anchor="middle" class="t s">Slope score • EPSG:32648</text><text x="215" y="248" text-anchor="middle" class="t sm">30 m • grid tham chiếu</text>
+<rect x="450" y="145" width="300" height="125" fill="#dcfce7" class="box"/>
+<text x="600" y="185" text-anchor="middle" class="t h">NGƯỜI 2</text><text x="600" y="222" text-anchor="middle" class="t s">Lithology → điểm 1–5</text><text x="600" y="248" text-anchor="middle" class="t sm">GeoPackage → GeoTIFF</text>
+<rect x="835" y="145" width="300" height="125" fill="#fef3c7" class="box"/>
+<text x="985" y="185" text-anchor="middle" class="t h">NGƯỜI 3</text><text x="985" y="222" text-anchor="middle" class="t s">Rain score • 2 kỳ mưa</text><text x="985" y="248" text-anchor="middle" class="t sm">Molave / kỳ đối chứng</text>
+<path d="M215 270 V340 H600 V385" class="arr"/><path d="M600 270 V385" class="arr"/><path d="M985 270 V340 H600" class="arr"/>
+<rect x="350" y="390" width="500" height="130" fill="#ede9fe" class="box"/>
+<text x="600" y="435" text-anchor="middle" class="t h">QGIS GRAPHICAL MODELER</text>
+<text x="600" y="472" text-anchor="middle" class="t s">LSI = Ws × S + Wl × L + Wr × R</text>
+<text x="600" y="500" text-anchor="middle" class="t sm">Kiểm tra grid • NoData • trọng số</text>
+<path d="M600 520 V580" class="arr"/>
+<rect x="180" y="590" width="390" height="110" fill="#e0f2fe" class="box"/>
+<text x="375" y="632" text-anchor="middle" class="t h">LSI – KỲ MOLAVE</text><text x="375" y="667" text-anchor="middle" class="t sm">GeoTIFF • Bản đồ • Thống kê</text>
+<rect x="630" y="590" width="390" height="110" fill="#ffedd5" class="box"/>
+<text x="825" y="632" text-anchor="middle" class="t h">LSI – KỲ ĐỐI CHỨNG</text><text x="825" y="667" text-anchor="middle" class="t sm">GeoTIFF • Bản đồ • So sánh</text>
+<text x="600" y="738" text-anchor="middle" class="t sm">Sơ đồ quy trình dự kiến – đầu ra chỉ xác nhận hoàn thành sau khi chạy và kiểm tra trong QGIS.</text>
+</svg>
