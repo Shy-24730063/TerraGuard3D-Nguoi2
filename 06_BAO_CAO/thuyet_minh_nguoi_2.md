@@ -1,46 +1,42 @@
 # THUYẾT MINH PHẦN NGƯỜI 2 – ĐỊA CHẤT VÀ MÔ HÌNH
 
 ## 1. Mục tiêu
+Phần Người 2 tổng hợp tài liệu địa chất khu vực Trà Leng, xây dựng bảng đối chiếu nhóm thạch học và trình bày phương pháp tích hợp yếu tố địa chất với độ dốc, lượng mưa trong mô hình đánh giá sạt lở.
 
-Phần công việc của thành viên 2 tập trung xây dựng lớp thông tin địa chất (Lithology), chuyển thông tin địa chất thành raster điểm và chuẩn bị mô hình phân tích đa tiêu chí kết hợp độ dốc, địa chất và lượng mưa. Kết quả là một lớp đầu vào trong quy trình đánh giá nguy cơ sạt lở đất tại khu vực Nam Trà My, tỉnh Quảng Nam.
+## 2. Nguồn dữ liệu
+Nguồn chính là Báo cáo tổng hợp đề tài BĐKH.29/16-20 (Liên đoàn Bản đồ Địa chất miền Bắc, 2020), có mô tả các tổ hợp đá thuộc phức hệ Khâm Đức và phức hệ Chu Lai tại Trà Leng và vùng Trà My lân cận. Báo cáo đo vẽ bản đồ địa chất nhóm tờ Trà My – Tắc Pỏ tỷ lệ 1:50.000 (Thái Quang và nnk., 2004) được dẫn lại trong tài liệu này.
 
-## 2. Vai trò của yếu tố địa chất
+Theo phạm vi đồ án đã thống nhất, phần Người 2 không tiếp tục thu thập và số hóa bản đồ địa chất gốc. Vì vậy, kết quả địa chất được trình bày ở mức tổng hợp tài liệu và bảng phân nhóm thạch học tham khảo; không tạo hoặc tuyên bố có raster địa chất thực tế.
 
-Đặc điểm thạch học, mức độ gắn kết, phong hóa, phân phiến và nứt nẻ có thể ảnh hưởng đến độ bền của vật liệu sườn dốc. Khi kết hợp với độ dốc và lượng mưa, thông tin địa chất giúp nhận diện những khu vực có điều kiện nền vật liệu bất lợi hơn. Tuy nhiên, bản đồ địa chất tỷ lệ nhỏ không phản ánh đầy đủ biến đổi địa chất ở quy mô từng sườn dốc; kết quả cần được hiểu là đánh giá sàng lọc theo dữ liệu hiện có.
+## 3. Vai trò của yếu tố địa chất
+Thành phần thạch học, mức độ phong hóa, cấu tạo phân phiến và khe nứt có thể ảnh hưởng đến độ bền vật liệu sườn dốc và điều kiện thấm nước. Khi kết hợp với độ dốc và lượng mưa, yếu tố địa chất bổ sung thông tin về điều kiện nền vật liệu. Tuy nhiên, tên đá đơn lẻ không đủ để kết luận mức độ ổn định; cần thêm dữ liệu phong hóa, nứt nẻ và khảo sát hiện trường.
 
-## 3. Dữ liệu và tiền xử lý
+## 4. Các nhóm thạch học tổng hợp
+| STT | Ký hiệu theo tài liệu | Đơn vị/nhóm thạch học | Điểm tham khảo |
+|---:|---|---|---:|
+| 1 | a/NP-εikđ | Tổ hợp amphibolit, phức hệ Khâm Đức | 3 |
+| 2 | pg/NP-εkđ | Tổ hợp plagiogneis amphibol, phức hệ Khâm Đức | 3 |
+| 3 | g/NP-εkđ | Gneis biotit – plagiogneis biotit, phức hệ Khâm Đức | 3 |
+| 4 | Ca/NP-εkđ | Tổ hợp metacarbonat, phức hệ Khâm Đức | 3 |
+| 5 | G/ε1cl | Phức hệ Chu Lai – khối Hòn Bà | 3 |
 
-Dữ liệu Lithology cần lấy từ nguồn có thể kiểm chứng, kèm tên tài liệu, cơ quan phát hành, tỷ lệ bản đồ, năm xuất bản, hệ tọa độ và chú giải. Sau khi nạp vào QGIS, lớp dữ liệu được kiểm tra hình học, trường mã đơn vị và tên thành tạo; sau đó cắt theo ranh giới nghiên cứu. Việc phân loại phải giữ nguyên mã và tên địa chất gốc.
+Điểm 3/5 là mức trung tính dùng cho bảng tham khảo/kịch bản thử nghiệm. Tài liệu hiện có mô tả thành phần và quan hệ địa chất nhưng không cung cấp bộ số liệu đồng nhất về cường độ đá, mức phong hóa, mật độ khe nứt hoặc chiều dày vỏ phong hóa cho từng đơn vị. Do đó, không tự tạo chênh lệch điểm chỉ dựa trên tên đá.
 
-## 4. Phân cấp điểm
+## 5. Phương pháp xử lý và tích hợp trong QGIS
+Nếu có lớp địa chất vector đã xác minh, quy trình gồm: nạp và kiểm tra dữ liệu; đối chiếu mã đơn vị với chú giải; tạo trường điểm; cắt theo ranh giới nghiên cứu; dùng Rasterize (Vector to Raster) để tạo raster; kiểm tra CRS, độ phân giải, extent, số hàng/cột, pixel alignment và NoData.
 
-Các đơn vị địa chất được nhóm theo đặc điểm vật liệu và được gán điểm từ 1 đến 5. Điểm thấp thể hiện nhóm vật liệu tương đối ít bất lợi trong phạm vi mô hình; điểm cao thể hiện nhóm vật liệu có đặc điểm bất lợi hơn theo chú giải và tài liệu tham khảo. Điểm không được gán chỉ dựa vào tên đá nếu thiếu thông tin về mức độ phong hóa, nứt nẻ hoặc cấu tạo. Bảng đối chiếu cần nêu rõ lý do và mức độ tin cậy.
+Mô hình ba yếu tố được biểu diễn bằng công thức:
 
-## 5. Chuyển đổi sang raster
+**LSI = Ws × S + Wl × L + Wr × R**
 
-Sau khi hoàn thành trường `score_lith`, sử dụng thuật toán Rasterize (Vector to Raster) trong QGIS để chuyển lớp địa chất thành raster điểm. Raster phải thống nhất hệ tọa độ, độ phân giải, phạm vi, số hàng/cột và căn chỉnh pixel với raster độ dốc và raster mưa của nhóm. Đây là điều kiện cần để phép chồng xếp theo từng pixel có ý nghĩa.
+Trong đó S là raster điểm độ dốc, L là raster điểm địa chất, R là raster điểm mưa; các trọng số có tổng bằng 1. Chỉ gọi là AHP khi có ma trận so sánh cặp, vector trọng số và kiểm tra CR. LSI là chỉ số sàng lọc tương đối, không phải xác suất sạt lở.
 
-## 6. Mô hình chồng xếp
+Trong phạm vi báo cáo này, quy trình QGIS được trình bày ở mức phương pháp; không khẳng định đã raster hóa địa chất hoặc chạy mô hình thực nghiệm khi chưa có đủ raster đầu vào và log kiểm thử.
 
-Chỉ số tổng hợp được xác định theo công thức:
+## 6. Kết luận và giới hạn
+Phần Người 2 hoàn thành việc tổng hợp tài liệu địa chất, lập bảng năm nhóm thạch học tham khảo, giải thích điểm số và trình bày phương pháp tích hợp ba yếu tố. Do không thu thập/số hóa bản đồ địa chất gốc theo phạm vi đồ án đã thống nhất, báo cáo không có polygon hoặc raster địa chất thực tế. Kết quả phù hợp với mục tiêu thuyết minh phương pháp và tổng hợp tài liệu, không thay thế bản đồ địa chất số hoặc khảo sát địa chất công trình.
 
-`LSI = Ws × S + Wl × L + Wr × R`
-
-Trong đó S, L và R lần lượt là điểm độ dốc, địa chất và mưa; Ws, Wl và Wr là trọng số tương ứng, có tổng bằng 1. Trọng số phải được nhóm thống nhất và giải thích bằng phương pháp phù hợp. Chỉ gọi là AHP khi có ma trận so sánh cặp và kiểm tra tính nhất quán.
-
-## 7. Kiểm tra và hạn chế
-
-Trước khi chạy mô hình cần kiểm tra CRS, độ phân giải, extent, alignment, NoData và thống kê raster. Kết quả là chỉ số sàng lọc tương đối, không phải xác suất sạt lở. Độ tin cậy phụ thuộc tỷ lệ và độ chi tiết của bản đồ địa chất, chất lượng dữ liệu mưa, DEM và cách lựa chọn trọng số. Các vị trí có nguy cơ cần được kiểm chứng bằng dữ liệu hiện trường hoặc kiểm kê sạt lở độc lập.
-
-## 8. Sản phẩm bàn giao
-
-- Dữ liệu Lithology gốc và lớp đã chuẩn hóa.
-- Bảng đối chiếu đơn vị địa chất với nhóm vật liệu và điểm.
-- Raster điểm địa chất GeoTIFF.
-- Mô hình QGIS `.model3`.
-- Dự án QGIS `.qgz` và kết quả chạy thử.
-- Ảnh minh chứng quá trình xử lý và bản đồ đầu ra.
-
-## 9. Trạng thái hoàn thiện
-
-Tài liệu này là bản thuyết minh phương pháp ban đầu. Các đơn vị địa chất thực tế, nguồn dữ liệu cụ thể, điểm cuối cùng, trọng số và kết quả raster phải được cập nhật sau khi nhận dữ liệu Lithology và các raster chuẩn từ hai thành viên còn lại. Không sử dụng dữ liệu minh họa như kết quả thực nghiệm.
+## Tài liệu tham khảo
+1. Liên đoàn Bản đồ Địa chất miền Bắc (2020), Báo cáo tổng hợp đề tài BĐKH.29/16-20, tr.190–194. https://adaptation.dcc.mae.gov.vn/wp-content/uploads/2022/06/Bao-cao-tong-hop-BDKH.29-sau-HD.pdf
+2. Thái Quang và nnk. (2004), Báo cáo đo vẽ bản đồ địa chất và điều tra khoáng sản nhóm tờ Trà My – Tắc Pỏ, tỷ lệ 1:50.000 (được dẫn trong báo cáo BĐKH.29/16-20).
+3. QGIS Documentation: https://docs.qgis.org/
