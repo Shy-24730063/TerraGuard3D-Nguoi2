@@ -1,4 +1,4 @@
-# TerraGuard3D – Người 2: Địa chất và mô hình
+# TerraGuard3D –  Địa chất và mô hình
 
 **Đề tài:** Ứng dụng GIS 3D trong đánh giá nguy cơ sạt lở đất và cảnh báo thiên tai tại khu vực Nam Trà My, Quảng Nam.
 
@@ -10,7 +10,7 @@ Repository này lưu trữ phần báo cáo của thành viên 2: tổng hợp t
 
 - Đã tổng hợp 5 nhóm thạch học được tài liệu địa chất khu vực mô tả.
 - Đã lập bảng đối chiếu và điểm tham khảo 3/5, kèm giải thích và giới hạn dữ liệu.
-- Đã hoàn thiện báo cáo phần Người 2 và mô tả công thức chồng xếp ba yếu tố.
+- Đã hoàn thiện báo cáo và mô tả công thức chồng xếp ba yếu tố.
 - Theo phạm vi đồ án đã thống nhất, không tiếp tục thu thập hoặc số hóa bản đồ địa chất gốc.
 
 **Giới hạn cần ghi rõ:** chưa có polygon/raster địa chất thực tế; điểm 3/5 là mức trung tính tham khảo, không phải kết quả khảo sát địa kỹ thuật. Không tuyên bố đã chạy mô hình ba raster thực nghiệm nếu chưa có đủ đầu vào đã căn chỉnh và log kiểm thử.
