@@ -1,46 +1,69 @@
 # THUYẾT MINH PHẦN NGƯỜI 2 – ĐỊA CHẤT VÀ MÔ HÌNH
 
-## 1. Mục tiêu
+## 1. Giới thiệu và phạm vi
+Đồ án ứng dụng GIS 3D hỗ trợ đánh giá nguy cơ sạt lở đất tại Trà Leng, huyện Nam Trà My, tỉnh Quảng Nam. Người 2 phụ trách lớp địa chất (Lithology), raster điểm địa chất và mô hình phân tích đa tiêu chí kết hợp độ dốc – địa chất – lượng mưa. Phạm vi và quy chuẩn không gian thống nhất với Người 1.
 
-Phần công việc của thành viên 2 tập trung xây dựng lớp thông tin địa chất (Lithology), chuyển thông tin địa chất thành raster điểm và chuẩn bị mô hình phân tích đa tiêu chí kết hợp độ dốc, địa chất và lượng mưa. Kết quả là một lớp đầu vào trong quy trình đánh giá nguy cơ sạt lở đất tại khu vực Nam Trà My, tỉnh Quảng Nam.
+## 2. Mục tiêu
+- Tiếp nhận, kiểm tra và chuẩn hóa dữ liệu Lithology.
+- Phân nhóm thạch học, chấm điểm 1–5 có căn cứ.
+- Raster hóa điểm địa chất thành GeoTIFF.
+- Tích hợp raster điểm độ dốc của Người 1 và raster điểm mưa của Người 3.
+- Xây dựng QGIS Graphical Modeler, chạy hai kịch bản mưa và lập bản đồ kết quả.
 
-## 2. Vai trò của yếu tố địa chất
+## 3. Vai trò địa chất
+Thành phần thạch học, mức độ gắn kết, phong hóa, phân phiến và nứt nẻ có thể ảnh hưởng đến độ bền vật liệu và ổn định mái dốc. Vật liệu rời hoặc đá yếu/phong hóa thường được xem là bất lợi hơn đá gắn kết tốt. Tuy nhiên, điều kiện thực tế còn phụ thuộc cấu trúc địa chất, nước ngầm, địa hình, thảm phủ và hoạt động con người. Điểm địa chất là điểm sàng lọc tương đối, không phải xác suất sạt lở.
 
-Đặc điểm thạch học, mức độ gắn kết, phong hóa, phân phiến và nứt nẻ có thể ảnh hưởng đến độ bền của vật liệu sườn dốc. Khi kết hợp với độ dốc và lượng mưa, thông tin địa chất giúp nhận diện những khu vực có điều kiện nền vật liệu bất lợi hơn. Tuy nhiên, bản đồ địa chất tỷ lệ nhỏ không phản ánh đầy đủ biến đổi địa chất ở quy mô từng sườn dốc; kết quả cần được hiểu là đánh giá sàng lọc theo dữ liệu hiện có.
+## 4. Dữ liệu và tích hợp
+| Dữ liệu | Thành viên | Vai trò |
+|---|---|---|
+| Ranh giới Trà Leng, DEM, slope score | Người 1 | Phạm vi và tiêu chí địa hình |
+| Lithology và lithology score | Người 2 | Tiêu chí địa chất |
+| Rain score kỳ Molave | Người 3 | Kịch bản mưa lớn |
+| Rain score kỳ ít mưa | Người 3 | Kịch bản đối chứng |
 
-## 3. Dữ liệu và tiền xử lý
+Quy chuẩn nhóm khai báo: EPSG:32648, pixel 30 m, 382 cột × 375 hàng. Phải kiểm tra trực tiếp CRS, extent, width/height, affine transform, pixel origin và NoData của từng raster; cùng CRS và độ phân giải vẫn chưa đảm bảo cùng lưới.
 
-Dữ liệu Lithology cần lấy từ nguồn có thể kiểm chứng, kèm tên tài liệu, cơ quan phát hành, tỷ lệ bản đồ, năm xuất bản, hệ tọa độ và chú giải. Sau khi nạp vào QGIS, lớp dữ liệu được kiểm tra hình học, trường mã đơn vị và tên thành tạo; sau đó cắt theo ranh giới nghiên cứu. Việc phân loại phải giữ nguyên mã và tên địa chất gốc.
+## 5. Quy trình xử lý Lithology bằng QGIS
+1. Thêm lớp Lithology và ranh giới Trà Leng vào QGIS; kiểm tra CRS, trường mã, tên đơn vị và chú giải.
+2. Dùng Export → Save Features As để lưu GeoPackage, CRS EPSG:32648.
+3. Nếu cần, dùng Processing → Clip cắt theo ranh giới nghiên cứu.
+4. Giữ nguyên mã và thuộc tính nguồn; dùng Field Calculator tạo `rock_group`, `score`, `score_basis`, `source_ref`.
+5. Gán điểm theo chú giải địa chất và bảng đối chiếu đã thống nhất; không suy ra loại đá từ DEM.
+6. Dùng GDAL → Rasterize (vector to raster), chọn trường `score`, pixel 30 m và extent theo raster slope chuẩn.
+7. Với raster phân loại cần căn chỉnh, dùng Nearest neighbour. Kiểm tra lại grid và NoData.
+8. Lưu `lithology_tra_leng.gpkg` và `lithology_score_utm48n.tif`.
 
-## 4. Phân cấp điểm
+## 6. Thang điểm địa chất
+| Điểm | Mức độ bất lợi tương đối | Nguyên tắc |
+|---:|---|---|
+| 1 | Rất thấp | Đá gắn kết tốt, tương đối bền theo tài liệu |
+| 2 | Thấp | Nhóm đá tương đối bền, ít đặc tính bất lợi được ghi nhận |
+| 3 | Trung bình | Đặc tính trung gian hoặc thông tin còn hạn chế |
+| 4 | Cao | Đá yếu/phong hóa/phân phiến/nứt nẻ được tài liệu ghi nhận |
+| 5 | Rất cao | Vật liệu rời hoặc đơn vị rất bất lợi được nguồn xác nhận |
 
-Các đơn vị địa chất được nhóm theo đặc điểm vật liệu và được gán điểm từ 1 đến 5. Điểm thấp thể hiện nhóm vật liệu tương đối ít bất lợi trong phạm vi mô hình; điểm cao thể hiện nhóm vật liệu có đặc điểm bất lợi hơn theo chú giải và tài liệu tham khảo. Điểm không được gán chỉ dựa vào tên đá nếu thiếu thông tin về mức độ phong hóa, nứt nẻ hoặc cấu tạo. Bảng đối chiếu cần nêu rõ lý do và mức độ tin cậy.
+Đây là khung phân cấp, không phải bảng gán điểm cho mã địa chất cụ thể. Chỉ gán điểm khi có chú giải phù hợp. Nếu dùng lớp giả lập của repository nhóm, phải ghi MOCK/SIMULATED và chỉ dùng kiểm thử.
 
-## 5. Chuyển đổi sang raster
+## 7. Trọng số AHP
+Ba tiêu chí gồm độ dốc S, địa chất L và mưa R. AHP phải bắt đầu từ ma trận so sánh cặp được nhóm xác nhận, sau đó tính vector trọng số, lambda_max, CI và CR. Với n=3, RI thường dùng là 0,58; CI=(lambda_max−n)/(n−1), CR=CI/RI. CR < 0,10 là ngưỡng tham khảo. Không tạo ma trận ngược từ bộ trọng số có sẵn rồi tuyên bố CR=0 là bằng chứng đánh giá chuyên gia. Nếu chưa có đánh giá chuyên môn, phải ghi rõ trọng số là giả định phục vụ thử nghiệm.
 
-Sau khi hoàn thành trường `score_lith`, sử dụng thuật toán Rasterize (Vector to Raster) trong QGIS để chuyển lớp địa chất thành raster điểm. Raster phải thống nhất hệ tọa độ, độ phân giải, phạm vi, số hàng/cột và căn chỉnh pixel với raster độ dốc và raster mưa của nhóm. Đây là điều kiện cần để phép chồng xếp theo từng pixel có ý nghĩa.
+## 8. Mô hình ba lớp
+Công thức: **LSI = Ws × S + Wl × L + Wr × R**. S là raster điểm độ dốc; L là raster điểm địa chất; R là raster điểm mưa. Ba raster phải cùng lưới, thang điểm và quy tắc NoData. Trong Processing → Graphical Modeler, tạo ba Raster Layer inputs, thêm Raster Calculator, nhập biểu thức có trọng số và khai báo GeoTIFF output. Lưu `landslide_mcda_3layers.model3`. Chạy lần lượt với raster mưa kỳ Molave và kỳ đối chứng; giữ nguyên slope, lithology và trọng số, chỉ thay raster mưa.
 
-## 6. Mô hình chồng xếp
+## 9. Kiểm thử và trình bày
+Dùng raster mưa mock để kiểm tra luồng xử lý, đặt tên TEST/MOCK. Sau đó chạy dữ liệu hai kỳ của Người 3. Kiểm tra min/max/mean, số pixel hợp lệ, NoData và alignment. Hai bản đồ phải dùng cùng bộ ngưỡng phân cấp và bố cục gồm tiêu đề, chú giải, tỷ lệ, mũi tên Bắc, nguồn dữ liệu và thời kỳ phân tích. Không kết luận quan hệ nhân quả chỉ từ LSI; cần đối chiếu dữ liệu vết sạt lở và nêu giới hạn.
 
-Chỉ số tổng hợp được xác định theo công thức:
+## 10. Sản phẩm bàn giao
+| Sản phẩm | Định dạng |
+|---|---|
+| Lithology đã chuẩn hóa | GPKG |
+| Bảng mã – nhóm – điểm – căn cứ | CSV/XLSX |
+| Raster điểm địa chất | TIF |
+| Ma trận AHP và CR | CSV/MD |
+| Mô hình ba lớp | MODEL3 |
+| Dự án QGIS | QGZ |
+| Hai raster LSI | TIF |
+| Bản đồ và minh chứng | PNG/PDF |
 
-`LSI = Ws × S + Wl × L + Wr × R`
-
-Trong đó S, L và R lần lượt là điểm độ dốc, địa chất và mưa; Ws, Wl và Wr là trọng số tương ứng, có tổng bằng 1. Trọng số phải được nhóm thống nhất và giải thích bằng phương pháp phù hợp. Chỉ gọi là AHP khi có ma trận so sánh cặp và kiểm tra tính nhất quán.
-
-## 7. Kiểm tra và hạn chế
-
-Trước khi chạy mô hình cần kiểm tra CRS, độ phân giải, extent, alignment, NoData và thống kê raster. Kết quả là chỉ số sàng lọc tương đối, không phải xác suất sạt lở. Độ tin cậy phụ thuộc tỷ lệ và độ chi tiết của bản đồ địa chất, chất lượng dữ liệu mưa, DEM và cách lựa chọn trọng số. Các vị trí có nguy cơ cần được kiểm chứng bằng dữ liệu hiện trường hoặc kiểm kê sạt lở độc lập.
-
-## 8. Sản phẩm bàn giao
-
-- Dữ liệu Lithology gốc và lớp đã chuẩn hóa.
-- Bảng đối chiếu đơn vị địa chất với nhóm vật liệu và điểm.
-- Raster điểm địa chất GeoTIFF.
-- Mô hình QGIS `.model3`.
-- Dự án QGIS `.qgz` và kết quả chạy thử.
-- Ảnh minh chứng quá trình xử lý và bản đồ đầu ra.
-
-## 9. Trạng thái hoàn thiện
-
-Tài liệu này là bản thuyết minh phương pháp ban đầu. Các đơn vị địa chất thực tế, nguồn dữ liệu cụ thể, điểm cuối cùng, trọng số và kết quả raster phải được cập nhật sau khi nhận dữ liệu Lithology và các raster chuẩn từ hai thành viên còn lại. Không sử dụng dữ liệu minh họa như kết quả thực nghiệm.
+## 11. Hạn chế và kết luận
+Kết quả phụ thuộc chất lượng bản đồ địa chất, tỷ lệ dữ liệu, cách phân loại điểm, trọng số và độ tin cậy của mưa. Raster 30 m không mô tả mọi biến đổi ở quy mô sườn dốc. MCDA là công cụ sàng lọc không gian, không thay thế khảo sát địa chất công trình hoặc đánh giá địa kỹ thuật. Nếu dùng dữ liệu Lithology mô phỏng, kết quả chỉ minh họa workflow, không phải kết luận địa chất thực địa. Quy trình được thiết kế thực hiện bằng giao diện QGIS, lưu bằng GeoPackage/GeoTIFF, không sử dụng SQL.
