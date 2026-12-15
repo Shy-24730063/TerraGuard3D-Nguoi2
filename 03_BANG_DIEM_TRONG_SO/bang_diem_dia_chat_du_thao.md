@@ -1,28 +1,48 @@
-# Bảng phân loại điểm địa chất – dự thảo
+# Bảng phân loại điểm địa chất – Trà Leng, Nam Trà My
 
-## Nguyên tắc chấm điểm
+## 1. Nguồn dữ liệu và mức độ xác thực
 
-Điểm địa chất thể hiện mức độ bất lợi tương đối của vật liệu nền đối với điều kiện sạt lở trong mô hình sàng lọc. Điểm cao hơn biểu thị nhóm vật liệu có điều kiện bất lợi hơn theo thông tin địa chất hiện có. Đây không phải xác suất sạt lở.
+Bảng này được lập từ tài liệu địa chất khu vực Trà Bồng – Trà My của Liên đoàn Bản đồ Địa chất miền Bắc (Báo cáo tổng hợp đề tài BĐKH.29/16-20, 2020), kết hợp thông tin về công trình đo vẽ bản đồ địa chất – khoáng sản nhóm tờ Trà My – Tắc Pỏ tỷ lệ 1:50.000 do Thái Quang chủ biên (2004). Danh mục công trình 1:50.000 được Liên đoàn Bản đồ và Địa chất biển miền Nam công bố.
 
-**Bảng dưới đây chỉ là khung hướng dẫn sơ bộ, không phải phân loại đã xác minh cho Nam Trà My.** Chỉ gán điểm cho các đơn vị thực sự xuất hiện trong chú giải Lithology của khu vực.
+**Lưu ý quan trọng:** Đây là bảng đối chiếu các đơn vị địa chất được tài liệu mô tả có mặt tại Trà Leng hoặc vùng Trà My lân cận. Bản đồ vector địa chất gốc có polygon và chú giải đầy đủ chưa được tải/kiểm tra trực tiếp. Vì vậy các dòng được đánh dấu `LITERATURE_CANDIDATE`, không được hiểu là đã xác nhận từng polygon trong khung nghiên cứu GIS. Không dùng các dòng này để raster hóa chính thức cho đến khi đối chiếu ranh giới bản đồ 1:50.000 với phạm vi nghiên cứu.
 
-| Nhóm vật liệu/đá (nếu có trong chú giải) | Khoảng điểm gợi ý | Căn cứ cần xem xét |
-|---|---:|---|
-| Đá magma xâm nhập còn tươi, tương đối nguyên khối | 1–2 | Mức độ phong hóa, khe nứt, đới dập vỡ |
-| Đá biến chất có phân phiến/foliation | 2–4 | Mặt phân phiến, hướng dốc, nứt nẻ và phong hóa |
-| Đá trầm tích gắn kết | 2–4 | Mức độ gắn kết, phân lớp, thành phần sét, phong hóa |
-| Đá carbonate | 2–4 | Nứt nẻ, karst và điều kiện địa chất cụ thể |
-| Đá magma mafic/siêu mafic | 1–3 | Không mặc định yếu; cần xét phong hóa và biến đổi |
-| Vỏ phong hóa dày, vật liệu phong hóa mạnh hoặc trầm tích bở rời | 4–5 | Độ rời, độ bền, khả năng bão hòa nước |
+## 2. Bảng điểm sơ bộ
 
-## Cách chốt điểm
+| Mã/ký hiệu trong tài liệu | Đơn vị/nhóm thạch học | Điểm thử nghiệm | Căn cứ và giới hạn |
+|---|---|---:|---|
+| a/NP-ε1kđ | Tổ hợp amphibolit phức hệ Khâm Đức | 3 | Đá biến chất mafic, có phân phiến; tài liệu nêu phân bố khá phổ biến ở Đông Bắc Trà Leng. Chưa có chỉ tiêu phong hóa riêng. |
+| pg/NP-εkđ | Tổ hợp plagiogneis amphibol | 3 | Gneis/amphibol phân bố trong mặt cắt biến chất; cần dữ liệu phong hóa và nứt nẻ tại chỗ. |
+| g/NP-εkđ | Gneis biotit – plagiogneis biotit | 3 | Tổ hợp gneis chiếm diện lộ đáng kể của phức hệ Khâm Đức; chưa đủ căn cứ để phân cấp thấp/cao hơn. |
+| Ca/NP-εkđ | Tổ hợp metacarbonat | 3 | Gồm đá hoa dolomit và các lớp đá biến chất xen kẹp; không tự động gán điểm cao nếu chưa có bằng chứng karst/nứt nẻ. |
+| PG/NP-εkđ | Plagiogranit gneis – tonalit gneis | 3 | Dạng thấu kính, cấu tạo gneis; tài liệu ghi nhận ở Nam Trà Leng và khu vực lân cận. |
+| G/ε1cl | Phức hệ Chu Lai – khối Hòn Bà | 3 | Khối granit gneis biotit/granit hai mica kéo dài qua Trà Bui đến Trà Leng; có ghi nhận biến dạng và đới dập nát ở một số vị trí. |
+| GbDi-GDi-G/O₃-S₁tb | Phức hệ Trà Bồng | 3 | Nhóm đá xâm nhập diorit–tonalit–granodiorit; cần phân biệt pha và mức độ biến dạng/phong hóa. Chưa xác nhận polygon giao với phạm vi. |
 
-1. Lấy mã và tên đơn vị địa chất nguyên văn từ chú giải.
-2. Đọc mô tả thạch học, cấu tạo và tài liệu địa chất đi kèm.
-3. Ghi rõ lý do chọn điểm và nguồn chứng minh.
-4. Nếu không có dữ liệu phong hóa/nứt nẻ, nêu hạn chế; không khẳng định quá mức.
-5. Thống nhất bảng điểm với nhóm/giảng viên trước khi chạy mô hình.
+**Tại sao các điểm hiện đều là 3?** Đây là mức trung tính dùng để khởi tạo kịch bản thử nghiệm khi tài liệu hiện có chưa cung cấp bộ chỉ tiêu định lượng đồng nhất cho từng polygon (độ bền, mức phong hóa, mật độ khe nứt, chiều dày vỏ phong hóa). Không nên tạo chênh lệch điểm 2–5 chỉ dựa trên tên đá. Khi có bản đồ địa chất gốc và dữ liệu hiện trường, nhóm có thể điều chỉnh điểm theo tiêu chí thống nhất.
 
-## Mẫu bảng đối chiếu
+## 3. Bằng chứng riêng cho Trà Leng
 
-Điền file `mau_bang_doi_chieu_lithology.csv` trong thư mục này. Các cột gồm mã đơn vị, tên đơn vị, nhóm vật liệu, điểm, giải thích, nguồn và độ tin cậy.
+- Báo cáo BĐKH.29/16-20 mô tả tổ hợp amphibolit phân bố khá phổ biến ở khu vực Đông Bắc Trà Leng (tr.190–191).
+- Tài liệu mô tả các tổ hợp plagiogneis amphibol, gneis biotit–plagiogneis biotit và metacarbonat trong phức hệ Khâm Đức; riêng metacarbonat có quan hệ xen kẹp với gneis/plagiogneis và amphibolit khu vực Trà Leng (tr.192–193).
+- Báo cáo mô tả khối Hòn Bà của phức hệ Chu Lai kéo dài từ Hòn Bà qua Trà Bui đến Trà Leng; thành phần chủ yếu granit gneis biotit và granit hai mica (tr.194–195).
+- Tài liệu về trượt lở tại thôn 1 xã Trà Leng ghi nhận đá gốc là nhóm đá biến chất giàu sét thuộc phức hệ Khâm Đức; đới đứt gãy làm đá dập vỡ và tạo điều kiện phong hóa sâu. Thông tin này là căn cứ cảnh báo về vai trò của biến dạng/đới yếu, không đại diện cho mọi đá thuộc phức hệ Khâm Đức.
+
+## 4. Quy tắc dùng trong QGIS
+
+1. Giữ nguyên mã và tên theo chú giải gốc; không đổi tên các đơn vị địa tầng.
+2. Trước khi raster hóa, phải có lớp polygon địa chất được cắt theo đúng phạm vi nghiên cứu. Dùng trường `score_lith` để rasterize.
+3. Raster đầu ra dùng CRS EPSG:32648, pixel 30 m, extent và kích thước khớp raster slope của Người 1.
+4. Các dòng có `spatial_status` chưa xác nhận không được tự động gán lên toàn vùng. Nếu chưa có polygon, chỉ dùng bảng này làm bảng tham chiếu và ghi rõ dữ liệu địa chất chưa hoàn chỉnh.
+5. Không biến vùng không có dữ liệu thành điểm 1; giữ NoData.
+6. Điểm 1–5 là điểm bất lợi tương đối cho mô hình sàng lọc, không phải xác suất sạt lở.
+
+## 5. Tài liệu tham khảo
+
+1. Liên đoàn Bản đồ Địa chất miền Bắc (2020), Báo cáo tổng hợp đề tài BĐKH.29/16-20, *Nghiên cứu xác lập tổ hợp phương pháp điều tra một số loại hình khoáng sản kim loại nội sinh ẩn sâu…*, các trang 187–195 và phần cấu trúc khu vực Trà Bồng – Trà My. PDF: https://adaptation.dcc.mae.gov.vn/wp-content/uploads/2022/06/Bao-cao-tong-hop-BDKH.29-sau-HD.pdf
+2. Thái Quang (chủ biên) (2004), *Báo cáo kết quả đo vẽ bản đồ địa chất và điều tra khoáng sản nhóm tờ Trà My – Tắc Pỏ, tỷ lệ 1:50.000*, lưu trữ Trung tâm Thông tin – Lưu trữ Địa chất, Hà Nội. Công trình được dẫn trong danh mục tài liệu tham khảo của báo cáo BĐKH.29/16-20.
+3. Liên đoàn Bản đồ và Địa chất biển miền Nam, danh mục công trình đo vẽ bản đồ địa chất tỷ lệ 1:50.000: https://bddcmn.vn/lập-bản-đồ-địa-chất-150000
+4. Tạp chí Môi trường (2020), bài viết về điều kiện địa chất và trượt lở tại thôn 1, xã Trà Leng: https://tapchimoitruong.vn/uploads/pdf/122020/Tap%20chi%20MT%20so%2011-2020%20%28full%29_9265f1aa.pdf
+
+## 6. Việc còn thiếu để hoàn thiện raster địa chất
+
+Cần lấy bản đồ/ảnh bản đồ và chú giải gốc của nhóm tờ Trà My – Tắc Pỏ (1:50.000), sau đó georeference hoặc số hóa polygon theo phạm vi đã thống nhất. Bảng CSV này hiện là bảng đối chiếu thạch học và điểm thử nghiệm có nguồn dẫn, chưa phải dữ liệu polygon địa chất và chưa thay thế bản đồ gốc.
