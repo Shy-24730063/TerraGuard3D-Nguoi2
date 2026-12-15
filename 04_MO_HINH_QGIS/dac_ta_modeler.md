@@ -1,37 +1,32 @@
-# Đặc tả QGIS Graphical Modeler: landslide_mcda_3layers
+# Đặc tả QGIS Graphical Modeler – landslide_mcda_3layers
 
-## Mục tiêu
+## Mục đích
+Tính chỉ số LSI từ raster điểm độ dốc (Người 1), raster điểm địa chất (Người 2) và raster điểm mưa (Người 3). Chạy hai lần cho hai kỳ mưa.
 
-Tạo chỉ số sàng lọc bằng chồng xếp có trọng số ba raster điểm: độ dốc, địa chất và lượng mưa.
+## Inputs
+| Input | Kiểu | Ý nghĩa |
+|---|---|---|
+| slope_score | Raster layer | Điểm độ dốc |
+| lithology_score | Raster layer | Điểm địa chất |
+| rain_score | Raster layer | Điểm mưa của một kỳ |
+| Ws, Wl, Wr | Number | Trọng số đã được nhóm chốt; tổng bằng 1 |
+| output_lsi | Raster destination | GeoTIFF đầu ra |
 
-## Đầu vào
+## Tiền điều kiện
+EPSG:32648 theo quy chuẩn nhóm; pixel 30 m; cùng extent, width/height, affine transform và pixel origin; cùng thang điểm và quy tắc NoData. Không thay NoData thành 0/1 nếu chưa có quy tắc rõ ràng. Tổng Ws+Wl+Wr=1.
 
-1. Raster điểm độ dốc từ Người 1.
-2. `lithology_score_utm48n.tif` từ Người 2.
-3. Raster điểm mưa từ Người 3.
+## Biểu thức
+`Ws * "slope_score@1" + Wl * "lithology_score@1" + Wr * "rain_score@1"`
+Thay tên band theo đúng layer trong Raster Calculator. Trọng số là các giá trị đã được nhóm xác nhận; nếu phiên bản Modeler không truyền biến số vào biểu thức, nhập hằng số đã phê duyệt và ghi lại trong metadata.
 
-Tên file là quy ước; thay bằng tên thực tế khi nhận dữ liệu.
+## Tạo bằng giao diện
+1. Processing → Graphical Modeler → New Model.
+2. Đặt tên `landslide_mcda_3layers`, group `TerraGuard3D`.
+3. Tạo ba Raster Layer inputs và các Number inputs cho trọng số.
+4. Thêm Raster Calculator, nhập biểu thức, khai báo GeoTIFF output.
+5. Lưu model thành `landslide_mcda_3layers.model3`.
+6. Chạy với raster mưa Molave; lưu `lsi_molave_2020_10_26_28_utm48n.tif`.
+7. Chạy lại với raster mưa đối chứng; lưu tên file có ngày chính xác Người 3 xác nhận.
 
-## Các bước xây dựng model
-
-1. Mở Processing > Graphical Modeler, tạo model `landslide_mcda_3layers`.
-2. Thêm ba Raster Layer inputs.
-3. Căn chỉnh raster về cùng grid bằng Align Rasters (nếu cần), chọn raster tham chiếu sau khi nhóm xác nhận.
-4. Thêm các tham số số thực `Ws`, `Wl`, `Wr`; xác nhận tổng bằng 1.
-5. Dùng Raster Calculator trong model với biểu thức tương đương:
-
-   `(SlopeScore * Ws) + (LithologyScore * Wl) + (RainScore * Wr)`
-
-   Chọn đúng tên layer/band trong giao diện Raster Calculator; cú pháp tham chiếu band có thể khác theo phiên bản QGIS.
-6. Lưu đầu ra `landslide_index_3layers.tif`.
-7. Nếu phân cấp thành 5 lớp, chỉ thực hiện sau khi thống kê raster và xác định phương pháp/ngưỡng.
-8. Lưu model thành `.model3` và chạy thử với ba raster có cùng grid.
-
-## Điều kiện kiểm thử
-
-- Đầu vào cùng CRS, extent, pixel size, alignment và NoData.
-- Kiểm tra min/max, histogram và số pixel hợp lệ.
-- Ghi lại tham số, trọng số, phiên bản QGIS và log chạy.
-- Không tuyên bố model đã chạy nếu chưa chạy trong QGIS.
-
-Tài liệu này là đặc tả thao tác; file `.model3` thực tế phải được tạo và kiểm thử trong QGIS.
+## Kiểm thử và kiểm soát
+Chạy thử với mock rain và gắn hậu tố TEST. Khi chạy chính thức, chỉ thay rain_score; slope, lithology, weights giữ nguyên. Kiểm tra CRS, grid, min/max/mean, pixel hợp lệ và NoData. LSI là chỉ số sàng lọc tương đối, không phải xác suất. Chỉ phân cấp bản đồ sau khi thống nhất ngưỡng và áp dụng cùng ngưỡng cho cả hai kỳ.
