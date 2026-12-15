@@ -1,65 +1,45 @@
 # TerraGuard3D – Người 2: Địa chất và mô hình
 
-**Đề tài:** Ứng dụng GIS 3D trong đánh giá nguy cơ sạt lở đất và cảnh báo thiên tai tại khu vực Nam Trà My, Quảng Nam.
+**Phạm vi:** Trà Leng, Nam Trà My, theo Người 1. **Công cụ:** QGIS Desktop, ưu tiên giao diện, không SQL/PostgreSQL.
 
-Repository này lưu trữ phần việc của thành viên 2: xử lý dữ liệu địa chất (Lithology), xây dựng raster điểm địa chất và mô hình chồng xếp ba yếu tố độ dốc – địa chất – lượng mưa.
+## Sản phẩm mục tiêu
+- Lithology GeoPackage đã chuẩn hóa, giữ mã nguồn.
+- Bảng đối chiếu mã địa chất – nhóm đá – điểm 1–5 – căn cứ.
+- Raster điểm địa chất GeoTIFF cùng lưới Người 1.
+- Ma trận AHP, vector trọng số, CI/CR.
+- QGIS Graphical Modeler chồng ba lớp độ dốc, địa chất, mưa.
+- Hai raster LSI cho kỳ Molave và kỳ đối chứng, bản đồ và minh chứng.
 
-## Trạng thái và tính trung thực dữ liệu
+## Liên kết nhóm
+Repository tham chiếu: https://github.com/ThinhNgo96/TerraGuard3D
+- Người 1: `slope_score_utm48n.tif`.
+- Người 2: `lithology_score_utm48n.tif`.
+- Người 3: hai raster điểm mưa tương ứng hai kỳ.
 
-Đây là bộ khung triển khai và tài liệu phương pháp ban đầu. **Chưa có raster điểm địa chất chính thức** vì cần dữ liệu Lithology gốc có nguồn, chú giải và phạm vi nghiên cứu thống nhất với Người 1. Không dùng lớp địa chất giả lập từ DEM làm kết quả thực tế.
+`shared/grid_contract.py` khai báo EPSG:32648, pixel 30 m, 382 × 375. Đây là quy chuẩn thiết kế; phải kiểm tra trực tiếp extent, width/height, affine transform, pixel origin và NoData của từng raster trước khi chồng lớp.
 
-## Cấu trúc thư mục
+## Cảnh báo dữ liệu
+Repository nhóm có lớp lithology mô phỏng từ DEM/độ dốc để kiểm thử. Nếu sử dụng lại, bắt buộc ghi `MOCK/SIMULATED`; không gọi là bản đồ địa chất khảo sát thực tế. Khung điểm 1–5 ở đây không tự động xác định điểm cho các mã địa chất; phải đối chiếu chú giải nguồn.
 
-- `01_DU_LIEU_GOC/`: dữ liệu Lithology gốc, tài liệu nguồn và metadata.
-- `02_XU_LY_DIA_CHAT/`: lớp địa chất chuẩn hóa và raster điểm địa chất.
-- `03_BANG_DIEM_TRONG_SO/`: bảng phân loại điểm và phương pháp xác định trọng số.
-- `04_MO_HINH_QGIS/`: mô hình QGIS Graphical Modeler (.model3) và dự án (.qgz).
-- `05_KET_QUA_CHAY_THU/`: đầu vào mẫu, kết quả chạy thử và ảnh minh chứng.
-- `06_BAO_CAO/`: thuyết minh phần Người 2.
+## Cấu trúc
+- `01_DU_LIEU_GOC/`: nguồn và metadata.
+- `02_XU_LY_DIA_CHAT/`: quy trình QGIS.
+- `03_BANG_DIEM_TRONG_SO/`: bảng điểm và AHP.
+- `04_MO_HINH_QGIS/`: Modeler và kiểm tra tích hợp.
+- `05_KET_QUA_CHAY_THU/`: đầu ra kiểm thử.
+- `06_BAO_CAO/`: thuyết minh.
+- `07_MINH_CHUNG/`: checklist và ảnh minh chứng.
 
-## Phần việc thực hiện
+## Trạng thái
+Nhánh `complete-nguoi-2-qgis` bổ sung quy trình giao diện QGIS, thuyết minh, thiết kế Modeler, hướng dẫn AHP, kiểm tra raster và checklist. Chưa tuyên bố raster/model đã chạy thành công trong QGIS Desktop nếu chưa có file đầu ra và ảnh kiểm chứng.
 
-1. Thu thập bản đồ địa chất/Lithology thực tế, ghi rõ nguồn, tỷ lệ, năm, hệ tọa độ và chú giải.
-2. Kiểm tra dữ liệu, cắt theo ranh giới nghiên cứu, giữ nguyên mã đơn vị địa chất gốc.
-3. Phân nhóm vật liệu và gán điểm 1–5 có giải thích, dựa trên chú giải/tài liệu địa chất.
-4. Raster hóa trường điểm địa chất bằng QGIS.
-5. Căn chỉnh raster địa chất với raster độ dốc và lượng mưa của nhóm.
-6. Xây dựng mô hình Weighted Overlay trong QGIS Graphical Modeler.
+## Tài liệu
+- [Thuyết minh](06_BAO_CAO/thuyet_minh_nguoi_2.md)
+- [Quy trình QGIS](02_XU_LY_DIA_CHAT/quy_trinh_qgis_chi_tiet.md)
+- [Bảng điểm](03_BANG_DIEM_TRONG_SO/bang_diem_dia_chat_du_thao.md)
+- [AHP và CR](03_BANG_DIEM_TRONG_SO/ahp_va_kiem_tra_cr.md)
+- [Đặc tả Modeler](04_MO_HINH_QGIS/dac_ta_modeler.md)
+- [Kiểm tra tích hợp](04_MO_HINH_QGIS/kiem_tra_tich_hop.md)
+- [Checklist](07_MINH_CHUNG/checklist_ban_giao.md)
 
-## Quy ước tích hợp với Người 1 và Người 3
-
-Trước khi tạo raster cuối cùng, cần thống nhất:
-- CRS (repository nhóm đang định hướng EPSG:32648; phải xác nhận bằng metadata dữ liệu thực tế).
-- Độ phân giải (định hướng 30 m; phải xác nhận).
-- Extent, số hàng/cột và pixel alignment.
-- NoData và phạm vi nghiên cứu.
-
-Không được chỉ cùng CRS mà bỏ qua khác biệt extent hoặc pixel alignment; các raster phải cùng grid để tính toán theo pixel.
-
-## Công cụ và lưu trữ
-
-- QGIS Desktop và Processing Toolbox.
-- GeoPackage (.gpkg) cho dữ liệu vector/bảng thuộc tính.
-- GeoTIFF (.tif) cho raster.
-- QGIS Graphical Modeler (.model3) cho quy trình.
-- Dự án QGIS (.qgz) để lưu cấu hình hiển thị.
-
-Quy trình được thiết kế để thao tác bằng giao diện QGIS, **không sử dụng SQL**.
-
-## Công thức chỉ số tổng hợp
-
-`LSI = Ws × S + Wl × L + Wr × R`
-
-Trong đó S, L, R là raster điểm độ dốc, địa chất và mưa; Ws, Wl, Wr là trọng số, tổng bằng 1. Chỉ gọi là AHP khi có ma trận so sánh cặp và kiểm tra tính nhất quán (CR). Nếu chưa có, phải ghi rõ trọng số là giả định/tạm thời.
-
-LSI là chỉ số sàng lọc tương đối, không phải xác suất sạt lở.
-
-## Yêu cầu đầu vào còn thiếu
-
-- Lithology thực tế của Nam Trà My/Trà Leng kèm chú giải.
-- Ranh giới vùng nghiên cứu.
-- Raster điểm độ dốc từ Người 1.
-- Raster điểm mưa từ Người 3.
-- Thống nhất trọng số và phương pháp phân cấp đầu ra với nhóm.
-
-Xem các hướng dẫn chi tiết trong từng thư mục.
+LSI = Ws × S + Wl × L + Wr × R. LSI là chỉ số sàng lọc tương đối, không phải xác suất sạt lở.
