@@ -28,6 +28,10 @@ Repository nhóm có lớp lithology mô phỏng từ DEM/độ dốc để ki�
 - `06_BAO_CAO/`: thuyết minh.
 - `07_MINH_CHUNG/`: checklist và ảnh minh chứng.
 
+## Tích hợp dữ liệu từ kho nhóm
+
+- [Hướng dẫn tích hợp dữ liệu GIS từ kho Người 1/Người 3 và hiện trạng sản phẩm](08_TICH_HOP_NGUON_NGUOI_1/huong_dan_tich_hop_du_lieu_gis.md)
+
 ## Trạng thái
 Nhánh `complete-nguoi-2-qgis` bổ sung quy trình giao diện QGIS, thuyết minh, thiết kế Modeler, hướng dẫn AHP, kiểm tra raster và checklist. Chưa tuyên bố raster/model đã chạy thành công trong QGIS Desktop nếu chưa có file đầu ra và ảnh kiểm chứng.
 
