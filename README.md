@@ -10,8 +10,6 @@
 - QGIS Graphical Modeler chồng ba lớp độ dốc, địa chất, mưa.
 - Hai raster LSI cho kỳ Molave và kỳ đối chứng, bản đồ và minh chứng.
 
-## Liên kết nhóm
-Repository tham chiếu: https://github.com/ThinhNgo96/TerraGuard3D
 - Người 1: `slope_score_utm48n.tif`.
 - Người 2: `lithology_score_utm48n.tif`.
 - Người 3: hai raster điểm mưa tương ứng hai kỳ.
