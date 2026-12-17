@@ -4,11 +4,6 @@
   "width": 382,
   "height": 375,
   "pixel_size_m": 30,
-  "ahp_weights": {
-    "slope": 0.4,
-    "lithology": 0.3,
-    "rain": 0.3
-  },
   "derived_consistency_ratio": 0,
   "consistency_ratio_note": "CR=0 is produced by deriving the pairwise matrix directly from the supplied weight ratios; it is not an independent expert-consistency validation.",
   "clay_pct": 38.1,
@@ -36,5 +31,10 @@
       "name_vi": "Đới dập vỡ kiến tạo – đứt gãy Trà My – Trà Leng",
       "score": 5
     }
-  ]
+  ],
+  "factor_weights": {
+    "slope": 0.4,
+    "lithology": 0.3,
+    "rain": 0.3
+  }
 }
