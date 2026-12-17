@@ -37,6 +37,14 @@ jobs:
         run: python dia_chat_mo_hinh/run.py
       - name: Validate generated GIS outputs
         run: python tests/validate_outputs.py
+      - name: Install QGIS for headless project validation
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qgis python3-qgis
+      - name: Load project with QGIS (headless)
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: sudo -E /usr/bin/python3 tests/validate_qgis_project.py
       - name: Upload GIS outputs
         if: always()
         uses: actions/upload-artifact@v4
