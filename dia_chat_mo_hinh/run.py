@@ -337,7 +337,7 @@ def main(refresh: bool = False) -> None:
         json.dumps({"study_area": "Trà Leng – Nam Trà My, Quảng Nam", "crs": grid["crs"], "width": grid["width"], "height": grid["height"], "pixel_size_m": 30.0, "factor_weights": weights, "derived_consistency_ratio": cr, "consistency_ratio_note": "CR=0 is a mathematical consequence of constructing the pairwise matrix from the weight ratios; it is not an independent expert-consistency validation.", "lithology_data_status": "SIMULATED_FROM_DEM_AND_SLOPE_NOT_FIELD_MAPPED_GEOLOGY", "rainfall_test_status": "MOCK_AND_REFERENCE_PERIODS", "lithology_classes": lith_classes}, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
-    print(f"[TerraGuard3D] Hoàn thành! CR suy ra={cr} | Soil clay={clay_pct}% ({soil_src})")
+    print(f"[TerraGuard3D] Hoàn thành! CR suy ra={cr}")
 
 
 if __name__ == "__main__":
