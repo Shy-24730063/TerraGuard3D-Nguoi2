@@ -72,7 +72,7 @@ def load_or_seed_inputs(cfg: dict) -> tuple[list[dict], dict[str, float]]:
         with open(w_csv, "w", newline="", encoding="utf-8") as f:
             writer = csv.writer(f)
             writer.writerow(["factor", "weight"])
-            for k, v in cfg["ahp_weights"].items():
+            for k, v in cfg["factor_weights"].items():
                 writer.writerow([k, v])
 
     weights: dict[str, float] = {}
@@ -359,7 +359,7 @@ def main(refresh: bool = False) -> None:
 
     write_qgis_project(OUT_DIR / "mo_hinh_mcda_qgis.qgs", "IE402 – Địa chất & Mô hình MCDA 3 lớp", grid["bounds_utm"], qgis_layers)
     (OUT_DIR / "metadata.json").write_text(
-        json.dumps({"study_area": "Trà Leng – Nam Trà My, Quảng Nam", "crs": grid["crs"], "width": grid["width"], "height": grid["height"], "pixel_size_m": 30.0, "ahp_weights": weights, "derived_consistency_ratio": cr, "consistency_ratio_note": "CR=0 is a mathematical consequence of constructing the pairwise matrix from the weight ratios; it is not an independent expert-consistency validation.", "clay_pct": clay_pct, "soil_source": soil_src, "lithology_data_status": "SIMULATED_FROM_DEM_AND_SLOPE_NOT_FIELD_MAPPED_GEOLOGY", "rainfall_test_status": "MOCK_AND_REFERENCE_PERIODS", "lithology_classes": lith_classes}, ensure_ascii=False, indent=2),
+        json.dumps({"study_area": "Trà Leng – Nam Trà My, Quảng Nam", "crs": grid["crs"], "width": grid["width"], "height": grid["height"], "pixel_size_m": 30.0, "factor_weights": weights, "derived_consistency_ratio": cr, "consistency_ratio_note": "CR=0 is a mathematical consequence of constructing the pairwise matrix from the weight ratios; it is not an independent expert-consistency validation.", "clay_pct": clay_pct, "soil_source": soil_src, "lithology_data_status": "SIMULATED_FROM_DEM_AND_SLOPE_NOT_FIELD_MAPPED_GEOLOGY", "rainfall_test_status": "MOCK_AND_REFERENCE_PERIODS", "lithology_classes": lith_classes}, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
     print(f"[TerraGuard3D] Hoàn thành! CR suy ra={cr} | Soil clay={clay_pct}% ({soil_src})")
