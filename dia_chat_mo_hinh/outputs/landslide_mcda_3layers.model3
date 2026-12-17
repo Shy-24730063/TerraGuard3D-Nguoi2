@@ -23,7 +23,7 @@
     <Option type="Map" name="gdal:rastercalculator_1">
       <Option type="bool" name="active" value="true" />
       <Option type="QString" name="alg_id" value="gdal:rastercalculator" />
-      <Option type="QString" name="component_description" value="Chồng lớp có trọng số 3 nhân tố (A*0.4 + B*0.3 + C*0.3)" />
+      <Option type="QString" name="component_description" value="Chồng xếp có trọng số 3 yếu tố (A*0.4 + B*0.3 + C*0.3)" />
       <Option type="QString" name="id" value="gdal:rastercalculator_1" />
       <Option type="Map" name="params">
         <Option type="List" name="INPUT_A">

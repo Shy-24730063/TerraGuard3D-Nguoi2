@@ -3,38 +3,40 @@
   "crs": "EPSG:32648",
   "width": 382,
   "height": 375,
-  "pixel_size_m": 30,
-  "derived_consistency_ratio": 0,
-  "consistency_ratio_note": "CR=0 is produced by deriving the pairwise matrix directly from the supplied weight ratios; it is not an independent expert-consistency validation.",
-  "clay_pct": 38.1,
-  "soil_source": "ISRIC SoilGrids 2.0 (Regional Survey Baseline)",
+  "pixel_size_m": 30.0,
+  "factor_weights": {
+    "slope": 0.4,
+    "lithology": 0.3,
+    "rain": 0.3
+  },
+  "derived_consistency_ratio": 0.0,
+  "consistency_ratio_note": "CR=0 is a mathematical consequence of constructing the pairwise matrix from the weight ratios; it is not an independent expert-consistency validation.",
   "lithology_data_status": "SIMULATED_FROM_DEM_AND_SLOPE_NOT_FIELD_MAPPED_GEOLOGY",
   "rainfall_test_status": "MOCK_AND_REFERENCE_PERIODS",
   "lithology_classes": [
     {
       "code": "Q_al",
       "name_vi": "Trầm tích sườn tích – aluvi thung lũng Sông Leng",
-      "score": 2
+      "score": 2,
+      "description": "Quy ước lớp thử nghiệm; tên và điểm lấy theo cấu hình mô hình hiện có, chưa xác nhận bằng polygon địa chất khảo sát."
     },
     {
       "code": "PR_kd",
       "name_vi": "Đá phiến kết tinh hệ tầng Khâm Đức (nứt nẻ trung bình)",
-      "score": 3
+      "score": 3,
+      "description": "Quy ước lớp thử nghiệm; cần đối chiếu chú giải bản đồ địa chất gốc và dữ liệu phong hóa/nứt nẻ."
     },
     {
       "code": "PZ_bg",
       "name_vi": "Granitoid phức hệ Bến Giằng – Quế Sơn phong hóa sâu",
-      "score": 4
+      "score": 4,
+      "description": "Quy ước lớp thử nghiệm; mô tả phong hóa sâu chưa được xác nhận theo từng polygon trong phạm vi nghiên cứu."
     },
     {
       "code": "FZ_tm",
       "name_vi": "Đới dập vỡ kiến tạo – đứt gãy Trà My – Trà Leng",
-      "score": 5
+      "score": 5,
+      "description": "Quy ước lớp thử nghiệm; không đại diện cho ranh giới đứt gãy đã được số hóa/kiểm chứng."
     }
-  ],
-  "factor_weights": {
-    "slope": 0.4,
-    "lithology": 0.3,
-    "rain": 0.3
-  }
+  ]
 }

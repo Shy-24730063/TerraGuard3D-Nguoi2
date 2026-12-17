@@ -25,13 +25,28 @@
   </mapcanvas>
   <layer-tree-group>
     <customproperties />
+    <layer-tree-layer id="dem" name="DEM Trà Leng (m)" checked="Qt::Unchecked" expanded="1" source="../../data/terrain/outputs/dem_tra_leng_utm48n.tif" providerKey="gdal">
+      <customproperties />
+    </layer-tree-layer>
+    <layer-tree-layer id="slope_deg" name="Độ dốc (độ)" checked="Qt::Unchecked" expanded="1" source="../../data/terrain/outputs/slope_deg_utm48n.tif" providerKey="gdal">
+      <customproperties />
+    </layer-tree-layer>
+    <layer-tree-layer id="slope_score" name="Điểm độ dốc (1–5)" checked="Qt::Unchecked" expanded="1" source="../../data/terrain/outputs/slope_score_utm48n.tif" providerKey="gdal">
+      <customproperties />
+    </layer-tree-layer>
+    <layer-tree-layer id="rain_molave_input" name="Điểm mưa Molave (1–5)" checked="Qt::Unchecked" expanded="1" source="../../data/rainfall/outputs/rain_score_2020_10_26_28_molave_utm48n.tif" providerKey="gdal">
+      <customproperties />
+    </layer-tree-layer>
+    <layer-tree-layer id="rain_dry_input" name="Điểm mưa kỳ ít mưa (1–5)" checked="Qt::Unchecked" expanded="1" source="../../data/rainfall/outputs/rain_score_2020_10_22_24_it_mua_utm48n.tif" providerKey="gdal">
+      <customproperties />
+    </layer-tree-layer>
     <layer-tree-layer id="lithology_score" name="Điểm thạch học mô phỏng (1–5)" checked="Qt::Unchecked" expanded="1" source="./lithology_score_utm48n.tif" providerKey="gdal">
       <customproperties />
     </layer-tree-layer>
-    <layer-tree-layer id="lsi_mock" name="LSI Chạy thử (Mưa mẫu)" checked="Qt::Checked" expanded="1" source="./lsi_mock_test_utm48n.tif" providerKey="gdal">
+    <layer-tree-layer id="lsi_mock" name="LSI chạy thử (mưa mẫu)" checked="Qt::Checked" expanded="1" source="./lsi_mock_test_utm48n.tif" providerKey="gdal">
       <customproperties />
     </layer-tree-layer>
-    <layer-tree-layer id="lithology_vec" name="Vùng thạch học mô phỏng" checked="Qt::Checked" expanded="1" source="./lithology_tra_leng.gpkg" providerKey="ogr">
+    <layer-tree-layer id="lithology_vec" name="Vùng thạch học mô phỏng" checked="Qt::Unchecked" expanded="1" source="./lithology_tra_leng.gpkg" providerKey="ogr">
       <customproperties />
     </layer-tree-layer>
     <layer-tree-layer id="lsi_molave" name="LSI Bão Molave (26–28/10/2020)" checked="Qt::Checked" expanded="1" source="./lsi_molave_2020_10_26_28_utm48n.tif" providerKey="gdal">
@@ -42,6 +57,106 @@
     </layer-tree-layer>
   </layer-tree-group>
   <projectlayers>
+    <maplayer type="raster" autoRefreshEnabled="0">
+      <id>dem</id>
+      <datasource>../../data/terrain/outputs/dem_tra_leng_utm48n.tif</datasource>
+      <layername>DEM Trà Leng (m)</layername>
+      <provider>gdal</provider>
+      <srs>
+        <spatialrefsys>
+          <authid>EPSG:32648</authid>
+        </spatialrefsys>
+      </srs>
+      <pipe>
+        <rasterrenderer type="singlebandgray" grayBand="1" opacity="1" />
+      </pipe>
+    </maplayer>
+    <maplayer type="raster" autoRefreshEnabled="0">
+      <id>slope_deg</id>
+      <datasource>../../data/terrain/outputs/slope_deg_utm48n.tif</datasource>
+      <layername>Độ dốc (độ)</layername>
+      <provider>gdal</provider>
+      <srs>
+        <spatialrefsys>
+          <authid>EPSG:32648</authid>
+        </spatialrefsys>
+      </srs>
+      <pipe>
+        <rasterrenderer type="singlebandgray" grayBand="1" opacity="1" />
+      </pipe>
+    </maplayer>
+    <maplayer type="raster" autoRefreshEnabled="0">
+      <id>slope_score</id>
+      <datasource>../../data/terrain/outputs/slope_score_utm48n.tif</datasource>
+      <layername>Điểm độ dốc (1–5)</layername>
+      <provider>gdal</provider>
+      <srs>
+        <spatialrefsys>
+          <authid>EPSG:32648</authid>
+        </spatialrefsys>
+      </srs>
+      <pipe>
+        <rasterrenderer type="singlebandpseudocolor" band="1" opacity="0.85" classificationMin="1" classificationMax="5">
+          <rastershader>
+            <colorrampshader colorRampType="INTERPOLATED" minimumValue="1" maximumValue="5">
+              <item value="1" color="#10b981" label="1 - Rất thấp" alpha="255" />
+              <item value="2" color="#84cc16" label="2 - Thấp" alpha="255" />
+              <item value="3" color="#f59e0b" label="3 - Trung bình" alpha="255" />
+              <item value="4" color="#f97316" label="4 - Cao" alpha="255" />
+              <item value="5" color="#ef4444" label="5 - Rất cao" alpha="255" />
+            </colorrampshader>
+          </rastershader>
+        </rasterrenderer>
+      </pipe>
+    </maplayer>
+    <maplayer type="raster" autoRefreshEnabled="0">
+      <id>rain_molave_input</id>
+      <datasource>../../data/rainfall/outputs/rain_score_2020_10_26_28_molave_utm48n.tif</datasource>
+      <layername>Điểm mưa Molave (1–5)</layername>
+      <provider>gdal</provider>
+      <srs>
+        <spatialrefsys>
+          <authid>EPSG:32648</authid>
+        </spatialrefsys>
+      </srs>
+      <pipe>
+        <rasterrenderer type="singlebandpseudocolor" band="1" opacity="0.85" classificationMin="1" classificationMax="5">
+          <rastershader>
+            <colorrampshader colorRampType="INTERPOLATED" minimumValue="1" maximumValue="5">
+              <item value="1" color="#10b981" label="1 - Rất thấp" alpha="255" />
+              <item value="2" color="#84cc16" label="2 - Thấp" alpha="255" />
+              <item value="3" color="#f59e0b" label="3 - Trung bình" alpha="255" />
+              <item value="4" color="#f97316" label="4 - Cao" alpha="255" />
+              <item value="5" color="#ef4444" label="5 - Rất cao" alpha="255" />
+            </colorrampshader>
+          </rastershader>
+        </rasterrenderer>
+      </pipe>
+    </maplayer>
+    <maplayer type="raster" autoRefreshEnabled="0">
+      <id>rain_dry_input</id>
+      <datasource>../../data/rainfall/outputs/rain_score_2020_10_22_24_it_mua_utm48n.tif</datasource>
+      <layername>Điểm mưa kỳ ít mưa (1–5)</layername>
+      <provider>gdal</provider>
+      <srs>
+        <spatialrefsys>
+          <authid>EPSG:32648</authid>
+        </spatialrefsys>
+      </srs>
+      <pipe>
+        <rasterrenderer type="singlebandpseudocolor" band="1" opacity="0.85" classificationMin="1" classificationMax="5">
+          <rastershader>
+            <colorrampshader colorRampType="INTERPOLATED" minimumValue="1" maximumValue="5">
+              <item value="1" color="#10b981" label="1 - Rất thấp" alpha="255" />
+              <item value="2" color="#84cc16" label="2 - Thấp" alpha="255" />
+              <item value="3" color="#f59e0b" label="3 - Trung bình" alpha="255" />
+              <item value="4" color="#f97316" label="4 - Cao" alpha="255" />
+              <item value="5" color="#ef4444" label="5 - Rất cao" alpha="255" />
+            </colorrampshader>
+          </rastershader>
+        </rasterrenderer>
+      </pipe>
+    </maplayer>
     <maplayer type="raster" autoRefreshEnabled="0">
       <id>lithology_score</id>
       <datasource>./lithology_score_utm48n.tif</datasource>
@@ -69,7 +184,7 @@
     <maplayer type="raster" autoRefreshEnabled="0">
       <id>lsi_mock</id>
       <datasource>./lsi_mock_test_utm48n.tif</datasource>
-      <layername>LSI Chạy thử (Mưa mẫu)</layername>
+      <layername>LSI chạy thử (mưa mẫu)</layername>
       <provider>gdal</provider>
       <srs>
         <spatialrefsys>

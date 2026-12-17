@@ -1,5 +1,5 @@
 factor,weight,class_code,class_name,score,data_status
-lithology,0.30,Q_al,"Trầm tích sườn tích – aluvi thung lũng Sông Leng",2,SIMULATED
-lithology,0.30,PR_kd,"Đá phiến kết tinh hệ tầng Khâm Đức (nứt nẻ trung bình)",3,SIMULATED
-lithology,0.30,PZ_bg,"Granitoid phức hệ Bến Giằng – Quế Sơn phong hóa sâu",4,SIMULATED
-lithology,0.30,FZ_tm,"Đới dập vỡ kiến tạo – đứt gãy Trà My – Trà Leng",5,SIMULATED
+lithology,0.3,Q_al,Trầm tích sườn tích – aluvi thung lũng Sông Leng,2,SIMULATED_FROM_DEM_AND_SLOPE
+lithology,0.3,PR_kd,Đá phiến kết tinh hệ tầng Khâm Đức (nứt nẻ trung bình),3,SIMULATED_FROM_DEM_AND_SLOPE
+lithology,0.3,PZ_bg,Granitoid phức hệ Bến Giằng – Quế Sơn phong hóa sâu,4,SIMULATED_FROM_DEM_AND_SLOPE
+lithology,0.3,FZ_tm,Đới dập vỡ kiến tạo – đứt gãy Trà My – Trà Leng,5,SIMULATED_FROM_DEM_AND_SLOPE

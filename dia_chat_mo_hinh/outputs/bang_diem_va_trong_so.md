@@ -1,43 +1,31 @@
-# Bảng điểm và trọng số mô hình MCDA ba lớp
+# Bảng Giải thích Điểm số và Trọng số Mô hình MCDA 3 lớp
 
-## Công thức
+**Công thức chồng lớp (Map Algebra – IE402 Ch8):**
+$$LSI = 0.40 \times \text{Điểm Độ dốc} + 0.30 \times \text{Điểm Đá (Lithology)} + 0.30 \times \text{Điểm Mưa 3 ngày}$$
 
-`LSI = 0.40 × S + 0.30 × L + 0.30 × R`
+- **CR của ma trận tỷ lệ suy ra từ vector trọng số:** `0.0000`. CR được suy ra từ ma trận tỷ lệ tạo trực tiếp từ vector trọng số; đây không phải kiểm định độc lập từ đánh giá chuyên gia.
 
-Trong đó:
-- **S:** raster điểm độ dốc (1–5).
-- **L:** raster điểm lớp thạch học mô phỏng (1–5).
-- **R:** raster điểm lượng mưa (1–5).
+## 1. Trọng số 3 lớp nhân tố (đọc từ `inputs/ahp_weights.csv`)
+| Lớp dữ liệu | Trọng số kịch bản | Vai trò vật lý |
+|---|---|---|
+| **Độ dốc địa hình (DEM Slope)** | **40%** | Quyết định thành phần lực cắt trọng trường trên mái dốc |
+| **Địa chất / Nhóm đá (Lithology)** | **30%** | Phản ánh độ bền cơ lý, mức độ phong hóa và nứt nẻ |
+| **Lượng mưa tích lũy 3 ngày** | **30%** | Tác nhân kích hoạt bão hòa nước lỗ rỗng và trượt nông |
 
-| Yếu tố | Trọng số | Vai trò |
-|---|---:|---|
-| Độ dốc | 0,40 | Đại diện điều kiện địa hình và thành phần trọng lực trên sườn dốc. |
-| Thạch học | 0,30 | Yếu tố vật liệu nền; trong bộ dữ liệu hiện tại chỉ là lớp mô phỏng để kiểm thử quy trình. |
-| Lượng mưa | 0,30 | Đại diện tác nhân mưa có thể làm tăng bão hòa và giảm ổn định sườn dốc. |
+Lớp thạch học được mô phỏng từ DEM và độ dốc để kiểm thử quy trình; các mã lớp không phải ranh giới địa chất đã xác minh.
 
-Tổng trọng số bằng 1,00. Bộ trọng số 0,40/0,30/0,30 được giữ theo cấu hình mô hình hiện có; cần xem là trọng số kịch bản, không khẳng định là kết quả tham vấn chuyên gia.
+## 2. Bảng chấm điểm Nhóm đá / Thạch học (đọc từ `inputs/lithology_rules.csv`)
+| Mã thành tạo | Nhóm đá (Lithology) | Điểm | Giải thích |
+|---|---|---|---|
+| `Q_al` | Trầm tích sườn tích – aluvi thung lũng Sông Leng | **2** | Quy ước lớp thử nghiệm; tên và điểm lấy theo cấu hình mô hình hiện có, chưa xác nhận bằng polygon địa chất khảo sát. |
+| `PR_kd` | Đá phiến kết tinh hệ tầng Khâm Đức (nứt nẻ trung bình) | **3** | Quy ước lớp thử nghiệm; cần đối chiếu chú giải bản đồ địa chất gốc và dữ liệu phong hóa/nứt nẻ. |
+| `PZ_bg` | Granitoid phức hệ Bến Giằng – Quế Sơn phong hóa sâu | **4** | Quy ước lớp thử nghiệm; mô tả phong hóa sâu chưa được xác nhận theo từng polygon trong phạm vi nghiên cứu. |
+| `FZ_tm` | Đới dập vỡ kiến tạo – đứt gãy Trà My – Trà Leng | **5** | Quy ước lớp thử nghiệm; không đại diện cho ranh giới đứt gãy đã được số hóa/kiểm chứng. |
 
-## Bảng quy ước lớp thạch học
-
-| Mã | Tên lớp trong cấu hình | Điểm | Trạng thái |
-|---|---|---:|---|
-| `Q_al` | Trầm tích sườn tích – aluvi thung lũng Sông Leng | 2 | Quy ước mô phỏng |
-| `PR_kd` | Đá phiến kết tinh hệ tầng Khâm Đức | 3 | Quy ước mô phỏng |
-| `PZ_bg` | Granitoid phức hệ Bến Giằng – Quế Sơn | 4 | Quy ước mô phỏng |
-| `FZ_tm` | Đới dập vỡ kiến tạo – đứt gãy Trà My – Trà Leng | 5 | Quy ước mô phỏng |
-
-**Cảnh báo quan trọng:** mã và điểm trên được dùng làm nhãn kịch bản trong pipeline. Script tạo vùng lớp bằng phân vị DEM đã làm trơn và ngưỡng độ dốc; không lấy ranh giới từ bản đồ địa chất gốc. Vì vậy không sử dụng lớp này như bản đồ địa chất khảo sát.
-
-## Chỉ số CR
-
-Hàm hiện tại tạo ma trận so sánh cặp bằng tỷ số trực tiếp giữa các trọng số đã cho. Ma trận này nhất quán theo cách dựng nên CR có thể bằng 0 về mặt toán học. Giá trị đó **không chứng minh** trọng số đã được đánh giá độc lập hoặc có cơ sở chuyên gia. Nếu cần AHP chính thức, phải thu thập đánh giá so sánh cặp độc lập, lập ma trận AHP gốc rồi tính vector riêng, CI và CR.
-
-## Phân lớp LSI
-
-Ngưỡng tham khảo trong script:
-- Thấp: LSI < 2,2
-- Trung bình: 2,2 đến dưới 3,0
-- Cao: 3,0 đến dưới 3,8
-- Rất cao: LSI ≥ 3,8
-
-LSI là chỉ số sàng lọc tương đối, không phải xác suất sạt lở. Chỉ diễn giải bản đồ khi đã kiểm tra dữ liệu đầu vào, NoData, lưới raster và nguồn của từng lớp.
+## 3. Phân cấp Chỉ số Nguy cơ Sạt lở (LSI)
+| Cấp nguy cơ | Ngưỡng LSI | Ý nghĩa cảnh báo |
+|---|---|---|
+| **Thấp** | `< 2.2` | Sườn ổn định tương đối |
+| **Trung bình** | `2.2 – 3.0` | Theo dõi khi mưa kéo dài |
+| **Cao** | `3.0 – 3.8` | Nguy cơ sạt lở cao, cảnh báo dân cư |
+| **Rất cao** | `≥ 3.8` | Xung yếu đặc biệt, cần sơ tán khẩn cấp |
