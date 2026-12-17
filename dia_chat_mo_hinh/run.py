@@ -5,14 +5,12 @@ Cấu trúc thư mục:
   - inputs/ : Dữ liệu đầu vào có thể mở/sửa trực tiếp bằng Excel hoặc text editor:
       * lithology_rules.csv     (mã đá, tên tiếng Việt, điểm 1–5, mô tả)
       * ahp_weights.csv         (trọng số 3 lớp slope, lithology, rain)
-      * soilgrids_clay_sample.json (mẫu độ sét ISRIC SoilGrids 2.0 đã lưu cục bộ)
   - outputs/ : Raster điểm đá (1–5), raster mưa mẫu, kết quả chạy thử, bản đồ 2 kỳ,
                bảng giải thích điểm/trọng số (.md/.csv), QGIS .model3 & .qgs.
 """
 
 from __future__ import annotations
 
-import argparse
 import csv
 import json
 import sys
@@ -231,7 +229,6 @@ def write_scoring_docs(lith_classes: list[dict], weights: dict[str, float], cr: 
 $$LSI = {weights['slope']:.2f} \\times \\text{{Điểm Độ dốc}} + {weights['lithology']:.2f} \\times \\text{{Điểm Đá (Lithology)}} + {weights['rain']:.2f} \\times \\text{{Điểm Mưa 3 ngày}}$$
 
 - **CR của ma trận tỷ lệ suy ra từ vector trọng số:** `{cr:.4f}`. CR được suy ra từ ma trận tỷ lệ tạo trực tiếp từ vector trọng số; đây không phải kiểm định độc lập từ đánh giá chuyên gia.
-- **Tham chiếu độ sét SoilGrids:** `{clay_pct}%` ({soil_src})
 
 ## 1. Trọng số 3 lớp nhân tố (đọc từ `inputs/ahp_weights.csv`)
 | Lớp dữ liệu | Trọng số kịch bản | Vai trò vật lý |
@@ -267,7 +264,7 @@ Lớp thạch học được mô phỏng từ DEM và độ dốc để kiểm t
             writer.writerow(["lithology", weights["lithology"], c["code"], c["name_vi"], c["score"], "SIMULATED_FROM_DEM_AND_SLOPE"])
 
 
-def main(refresh: bool = False) -> None:
+def main() -> None:
     IN_DIR.mkdir(parents=True, exist_ok=True)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     cfg = json.loads((MODULE_DIR / "config.json").read_text(encoding="utf-8"))
@@ -285,7 +282,6 @@ def main(refresh: bool = False) -> None:
         raise ValueError("DEM, slope_deg và slope_score phải có cùng kích thước.")
 
     print("[TerraGuard3D] 1/4 Đọc inputs/lithology_rules.csv & tạo raster điểm đá (1–5)...", flush=True)
-    clay_pct, soil_src = fetch_or_load_soil_clay(refresh=refresh)
     lith_gdf, lith_score = build_lithology_layer(lith_classes, dem, slope_deg, grid)
     lith_gdf.to_file(OUT_DIR / "lithology_tra_leng.gpkg", driver="GPKG")
     save_utm_geotiff(OUT_DIR / "lithology_score_utm48n.tif", lith_score, grid, "uint8", nodata=0)
@@ -341,7 +337,4 @@ def main(refresh: bool = False) -> None:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--refresh", action="store_true", help="Tải lại mẫu SoilGrids từ API")
-    args = parser.parse_args()
     main()
