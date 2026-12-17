@@ -22,9 +22,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import ListedColormap
-import certifi
 import geopandas as gpd
-import httpx
 import numpy as np
 from rasterio.features import shapes
 from scipy.ndimage import gaussian_filter
@@ -81,34 +79,6 @@ def load_or_seed_inputs(cfg: dict) -> tuple[list[dict], dict[str, float]]:
             weights[row["factor"]] = float(row["weight"])
 
     return lith_classes, weights
-
-
-def fetch_or_load_soil_clay(refresh: bool = False) -> tuple[float, str]:
-    soil_json = IN_DIR / "soilgrids_clay_sample.json"
-    if not refresh and soil_json.exists():
-        doc = json.loads(soil_json.read_text(encoding="utf-8"))
-        return float(doc["clay_pct"]), str(doc["source"])
-
-    min_lon, min_lat, max_lon, max_lat = TRA_LENG_BBOX_WGS84
-    cx, cy = (min_lon + max_lon) / 2.0, (min_lat + max_lat) / 2.0
-    clay_val = 38.1
-    src_label = "ISRIC SoilGrids 2.0 (Regional Survey Baseline)"
-    try:
-        with httpx.Client(timeout=10.0, verify=certifi.where()) as client:
-            r = client.get(
-                "https://rest.isric.org/soilgrids/v2.0/properties/query",
-                params={"lon": round(cx, 4), "lat": round(cy, 4), "property": "clay", "depth": "15-30cm", "value": "mean"},
-            )
-            if r.status_code == 200:
-                val = r.json()["properties"]["layers"][0]["depths"][0]["values"]["mean"]
-                if val is not None:
-                    clay_val = round(float(val) / 10.0, 1)
-                    src_label = "ISRIC SoilGrids 2.0 API"
-    except Exception:
-        pass
-
-    soil_json.write_text(json.dumps({"clay_pct": clay_val, "source": src_label}, ensure_ascii=False, indent=2), encoding="utf-8")
-    return clay_val, src_label
 
 
 def build_lithology_layer(lith_classes: list[dict], dem: np.ndarray, slope_deg: np.ndarray, grid: dict) -> tuple[gpd.GeoDataFrame, np.ndarray]:
@@ -254,7 +224,7 @@ def plot_two_period_comparison(lsi_dry: np.ndarray, lsi_molave: np.ndarray, out_
     plt.close(fig)
 
 
-def write_scoring_docs(lith_classes: list[dict], weights: dict[str, float], cr: float, clay_pct: float, soil_src: str) -> None:
+def write_scoring_docs(lith_classes: list[dict], weights: dict[str, float], cr: float) -> None:
     md = f"""# Bảng Giải thích Điểm số và Trọng số Mô hình MCDA 3 lớp
 
 **Công thức chồng lớp (Map Algebra – IE402 Ch8):**
@@ -330,7 +300,7 @@ def main(refresh: bool = False) -> None:
     plot_lsi_map(lsi_mock, "Chạy thử Mô hình Chồng 3 lớp (Dùng Raster Mưa Mẫu)", OUT_DIR / "lsi_mock_test_map.png")
 
     print("[TerraGuard3D] 3/4 Xuất bảng giải thích điểm/trọng số & QGIS Processing Model (.model3)...", flush=True)
-    write_scoring_docs(lith_classes, weights, cr, clay_pct, soil_src)
+    write_scoring_docs(lith_classes, weights, cr)
     write_qgis_mcda_model3(OUT_DIR / "landslide_mcda_3layers.model3", weights)
 
     molave_rain_path = RAINFALL_DIR / "outputs" / "rain_score_2020_10_26_28_molave_utm48n.tif"
@@ -364,7 +334,7 @@ def main(refresh: bool = False) -> None:
 
     write_qgis_project(OUT_DIR / "mo_hinh_mcda_qgis.qgs", "TerraGuard3D – Trà Leng | Mô hình MCDA 3 lớp", grid["bounds_utm"], qgis_layers)
     (OUT_DIR / "metadata.json").write_text(
-        json.dumps({"study_area": "Trà Leng – Nam Trà My, Quảng Nam", "crs": grid["crs"], "width": grid["width"], "height": grid["height"], "pixel_size_m": 30.0, "factor_weights": weights, "derived_consistency_ratio": cr, "consistency_ratio_note": "CR=0 is a mathematical consequence of constructing the pairwise matrix from the weight ratios; it is not an independent expert-consistency validation.", "clay_pct": clay_pct, "soil_source": soil_src, "lithology_data_status": "SIMULATED_FROM_DEM_AND_SLOPE_NOT_FIELD_MAPPED_GEOLOGY", "rainfall_test_status": "MOCK_AND_REFERENCE_PERIODS", "lithology_classes": lith_classes}, ensure_ascii=False, indent=2),
+        json.dumps({"study_area": "Trà Leng – Nam Trà My, Quảng Nam", "crs": grid["crs"], "width": grid["width"], "height": grid["height"], "pixel_size_m": 30.0, "factor_weights": weights, "derived_consistency_ratio": cr, "consistency_ratio_note": "CR=0 is a mathematical consequence of constructing the pairwise matrix from the weight ratios; it is not an independent expert-consistency validation.", "lithology_data_status": "SIMULATED_FROM_DEM_AND_SLOPE_NOT_FIELD_MAPPED_GEOLOGY", "rainfall_test_status": "MOCK_AND_REFERENCE_PERIODS", "lithology_classes": lith_classes}, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
     print(f"[TerraGuard3D] Hoàn thành! CR suy ra={cr} | Soil clay={clay_pct}% ({soil_src})")
@@ -374,4 +344,4 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--refresh", action="store_true", help="Tải lại mẫu SoilGrids từ API")
     args = parser.parse_args()
-    main(refresh=args.refresh)
+    main()
