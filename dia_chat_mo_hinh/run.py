@@ -152,7 +152,7 @@ def build_mock_rain_score(dem: np.ndarray) -> np.ndarray:
     return np.clip(np.round(pattern), 1, 5).astype(np.uint8)
 
 
-def compute_ahp_cr(weights: dict[str, float]) -> float:
+def compute_derived_ratio_cr(weights: dict[str, float]) -> float:
     vals = np.array([max(weights["slope"], 1e-4), max(weights["lithology"], 1e-4), max(weights["rain"], 1e-4)], dtype=np.float64)
     vals /= vals.sum()
     mat = np.clip(vals[:, None] / vals[None, :], 1.0 / 9.0, 9.0)
@@ -264,11 +264,13 @@ $$LSI = {weights['slope']:.2f} \\times \\text{{Điểm Độ dốc}} + {weights[
 - **Tham chiếu độ sét SoilGrids:** `{clay_pct}%` ({soil_src})
 
 ## 1. Trọng số 3 lớp nhân tố (đọc từ `inputs/ahp_weights.csv`)
-| Lớp dữ liệu | Trọng số AHP | Vai trò vật lý |
+| Lớp dữ liệu | Trọng số kịch bản | Vai trò vật lý |
 |---|---|---|
 | **Độ dốc địa hình (DEM Slope)** | **{weights['slope']*100:.0f}%** | Quyết định thành phần lực cắt trọng trường trên mái dốc |
 | **Địa chất / Nhóm đá (Lithology)** | **{weights['lithology']*100:.0f}%** | Phản ánh độ bền cơ lý, mức độ phong hóa và nứt nẻ |
 | **Lượng mưa tích lũy 3 ngày** | **{weights['rain']*100:.0f}%** | Tác nhân kích hoạt bão hòa nước lỗ rỗng và trượt nông |
+
+Lớp thạch học được mô phỏng từ DEM và độ dốc để kiểm thử quy trình; các mã lớp không phải ranh giới địa chất đã xác minh.
 
 ## 2. Bảng chấm điểm Nhóm đá / Thạch học (đọc từ `inputs/lithology_rules.csv`)
 | Mã thành tạo | Nhóm đá (Lithology) | Điểm | Giải thích |
@@ -290,9 +292,9 @@ $$LSI = {weights['slope']:.2f} \\times \\text{{Điểm Độ dốc}} + {weights[
 
     with open(OUT_DIR / "bang_diem_va_trong_so.csv", "w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
-        writer.writerow(["factor", "weight", "class_code", "class_name", "score"])
+        writer.writerow(["factor", "weight", "class_code", "class_name", "score", "data_status"])
         for c in lith_classes:
-            writer.writerow(["lithology", weights["lithology"], c["code"], c["name_vi"], c["score"]])
+            writer.writerow(["lithology", weights["lithology"], c["code"], c["name_vi"], c["score"], "SIMULATED_FROM_DEM_AND_SLOPE"])
 
 
 def main(refresh: bool = False) -> None:
@@ -319,7 +321,7 @@ def main(refresh: bool = False) -> None:
     save_utm_geotiff(OUT_DIR / "lithology_score_utm48n.tif", lith_score, grid, "uint8", nodata=0)
 
     print("[TerraGuard3D] 2/4 Tạo raster mưa mẫu & chạy thử mô hình chồng 3 lớp ngay lập tức...", flush=True)
-    cr = compute_ahp_cr(weights)
+    cr = compute_derived_ratio_cr(weights)
     mock_rain = build_mock_rain_score(dem)
     save_utm_geotiff(OUT_DIR / "mock_rain_score_utm48n.tif", mock_rain, grid, "uint8", nodata=0)
 
