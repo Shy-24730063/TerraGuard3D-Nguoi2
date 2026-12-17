@@ -187,7 +187,7 @@ def write_qgis_mcda_model3(model_path: Path, weights: dict[str, float]) -> None:
     alg = ET.SubElement(children, "Option", {"type": "Map", "name": "gdal:rastercalculator_1"})
     ET.SubElement(alg, "Option", {"type": "bool", "name": "active", "value": "true"})
     ET.SubElement(alg, "Option", {"type": "QString", "name": "alg_id", "value": "gdal:rastercalculator"})
-    ET.SubElement(alg, "Option", {"type": "QString", "name": "component_description", "value": f"Chồng lớp AHP 3 nhân tố ({formula})"})
+    ET.SubElement(alg, "Option", {"type": "QString", "name": "component_description", "value": f"Chồng xếp có trọng số 3 yếu tố ({formula})"})
     ET.SubElement(alg, "Option", {"type": "QString", "name": "id", "value": "gdal:rastercalculator_1"})
 
     params = ET.SubElement(alg, "Option", {"type": "Map", "name": "params"})
