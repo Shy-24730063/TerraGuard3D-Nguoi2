@@ -50,3 +50,12 @@ Quy trình hiện tại minh họa được cấu trúc dữ liệu, chuẩn lư
 ![Bản đồ so sánh hai giai đoạn](https://raw.githubusercontent.com/ThinhNgo96/TerraGuard3D/main/nguoi_2_dia_chat_mo_hinh/outputs/lsi_so_sanh_2_ky_map.png)
 
 Các hình là kết quả tham chiếu của pipeline mô phỏng; không phải bản đồ nguy cơ đã được kiểm chứng thực địa.
+
+## 8. Tài liệu và nguồn tham khảo
+
+1. TerraGuard3D, dữ liệu địa hình và lưới không gian dùng chung: https://github.com/ThinhNgo96/TerraGuard3D/tree/main/nguoi_1_dia_hinh_3d/outputs
+2. TerraGuard3D, cấu hình lớp thạch học và sản phẩm mô hình tham chiếu: https://github.com/ThinhNgo96/TerraGuard3D/tree/main/nguoi_2_dia_chat_mo_hinh
+3. TerraGuard3D, dữ liệu mưa và kết quả phân tích tham chiếu: https://github.com/ThinhNgo96/TerraGuard3D/tree/main/nguoi_3_mua_sat_lo/outputs
+4. ISRIC, SoilGrids 2.0: https://soilgrids.org/
+5. QGIS Documentation: https://docs.qgis.org/
+
