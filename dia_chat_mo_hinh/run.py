@@ -248,7 +248,7 @@ def plot_two_period_comparison(lsi_dry: np.ndarray, lsi_molave: np.ndarray, out_
         ncol=4,
         fontsize=9,
     )
-    fig.suptitle("So sánh Bản đồ Nguy cơ Sạt lở Trà Leng (Chồng 3 lớp AHP)", fontsize=12.5, fontweight="bold")
+    fig.suptitle("So sánh chỉ số LSI Trà Leng (chồng xếp 3 yếu tố)", fontsize=12.5, fontweight="bold")
     fig.tight_layout(rect=[0, 0.06, 1, 0.94])
     fig.savefig(out_png)
     plt.close(fig)
@@ -336,9 +336,14 @@ def main(refresh: bool = False) -> None:
     molave_rain_path = RAINFALL_DIR / "outputs" / "rain_score_2020_10_26_28_molave_utm48n.tif"
     dry_rain_path = RAINFALL_DIR / "outputs" / "rain_score_2020_10_22_24_it_mua_utm48n.tif"
     qgis_layers = [
-        {"id": "lithology_score", "name": "Điểm Địa chất / Đá (1–5)", "path": "./lithology_score_utm48n.tif", "kind": "raster", "visible": False, "ramp": "score5"},
-        {"id": "lsi_mock", "name": "LSI Chạy thử (Mưa mẫu)", "path": "./lsi_mock_test_utm48n.tif", "kind": "raster", "visible": True, "ramp": "lsi"},
-        {"id": "lithology_vec", "name": "Ranh giới Thạch học (Polygon)", "path": "./lithology_tra_leng.gpkg", "kind": "vector", "geom_type": "Polygon", "visible": True},
+        {"id": "dem", "name": "DEM Trà Leng (m)", "path": "../../data/terrain/outputs/dem_tra_leng_utm48n.tif", "kind": "raster", "visible": False, "ramp": "dem"},
+        {"id": "slope_deg", "name": "Độ dốc (độ)", "path": "../../data/terrain/outputs/slope_deg_utm48n.tif", "kind": "raster", "visible": False, "ramp": "dem"},
+        {"id": "slope_score", "name": "Điểm độ dốc (1–5)", "path": "../../data/terrain/outputs/slope_score_utm48n.tif", "kind": "raster", "visible": False, "ramp": "score5"},
+        {"id": "rain_molave_input", "name": "Điểm mưa Molave (1–5)", "path": "../../data/rainfall/outputs/rain_score_2020_10_26_28_molave_utm48n.tif", "kind": "raster", "visible": False, "ramp": "score5"},
+        {"id": "rain_dry_input", "name": "Điểm mưa kỳ ít mưa (1–5)", "path": "../../data/rainfall/outputs/rain_score_2020_10_22_24_it_mua_utm48n.tif", "kind": "raster", "visible": False, "ramp": "score5"},
+        {"id": "lithology_score", "name": "Điểm thạch học mô phỏng (1–5)", "path": "./lithology_score_utm48n.tif", "kind": "raster", "visible": False, "ramp": "score5"},
+        {"id": "lsi_mock", "name": "LSI chạy thử (mưa mẫu)", "path": "./lsi_mock_test_utm48n.tif", "kind": "raster", "visible": True, "ramp": "lsi"},
+        {"id": "lithology_vec", "name": "Vùng thạch học mô phỏng", "path": "./lithology_tra_leng.gpkg", "kind": "vector", "geom_type": "Polygon", "visible": False},
     ]
 
     if molave_rain_path.exists() and dry_rain_path.exists():
@@ -357,7 +362,7 @@ def main(refresh: bool = False) -> None:
             {"id": "lsi_dry", "name": "LSI Kỳ ít mưa (22–24/10/2020)", "path": "./lsi_dry_2020_10_22_24_utm48n.tif", "kind": "raster", "visible": False, "ramp": "lsi"},
         ])
 
-    write_qgis_project(OUT_DIR / "mo_hinh_mcda_qgis.qgs", "IE402 – Địa chất & Mô hình MCDA 3 lớp", grid["bounds_utm"], qgis_layers)
+    write_qgis_project(OUT_DIR / "mo_hinh_mcda_qgis.qgs", "TerraGuard3D – Trà Leng | Mô hình MCDA 3 lớp", grid["bounds_utm"], qgis_layers)
     (OUT_DIR / "metadata.json").write_text(
         json.dumps({"study_area": "Trà Leng – Nam Trà My, Quảng Nam", "crs": grid["crs"], "width": grid["width"], "height": grid["height"], "pixel_size_m": 30.0, "factor_weights": weights, "derived_consistency_ratio": cr, "consistency_ratio_note": "CR=0 is a mathematical consequence of constructing the pairwise matrix from the weight ratios; it is not an independent expert-consistency validation.", "clay_pct": clay_pct, "soil_source": soil_src, "lithology_data_status": "SIMULATED_FROM_DEM_AND_SLOPE_NOT_FIELD_MAPPED_GEOLOGY", "rainfall_test_status": "MOCK_AND_REFERENCE_PERIODS", "lithology_classes": lith_classes}, ensure_ascii=False, indent=2),
         encoding="utf-8",
