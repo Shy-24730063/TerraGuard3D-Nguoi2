@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
-<qgis projectname="IE402 – Người 2: Địa chất &amp; Mô hình MCDA 3 lớp" version="3.34.0-Prizren">
+<qgis projectname="TerraGuard3D – Trà Leng | Mô hình MCDA 3 lớp" version="3.34.0-Prizren">
   <homePath path="" />
-  <title>IE402 – Người 2: Địa chất &amp; Mô hình MCDA 3 lớp</title>
+  <title>TerraGuard3D – Trà Leng | Mô hình MCDA 3 lớp</title>
   <projectCrs>
     <spatialrefsys nativeFormat="Wkt">
       <authid>EPSG:32648</authid>
@@ -25,13 +25,13 @@
   </mapcanvas>
   <layer-tree-group>
     <customproperties />
-    <layer-tree-layer id="lithology_score" name="Điểm Địa chất / Đá (1–5)" checked="Qt::Unchecked" expanded="1" source="./lithology_score_utm48n.tif" providerKey="gdal">
+    <layer-tree-layer id="lithology_score" name="Điểm thạch học mô phỏng (1–5)" checked="Qt::Unchecked" expanded="1" source="./lithology_score_utm48n.tif" providerKey="gdal">
       <customproperties />
     </layer-tree-layer>
     <layer-tree-layer id="lsi_mock" name="LSI Chạy thử (Mưa mẫu)" checked="Qt::Checked" expanded="1" source="./lsi_mock_test_utm48n.tif" providerKey="gdal">
       <customproperties />
     </layer-tree-layer>
-    <layer-tree-layer id="lithology_vec" name="Ranh giới Thạch học (Polygon)" checked="Qt::Checked" expanded="1" source="./lithology_tra_leng.gpkg" providerKey="ogr">
+    <layer-tree-layer id="lithology_vec" name="Vùng thạch học mô phỏng" checked="Qt::Checked" expanded="1" source="./lithology_tra_leng.gpkg" providerKey="ogr">
       <customproperties />
     </layer-tree-layer>
     <layer-tree-layer id="lsi_molave" name="LSI Bão Molave (26–28/10/2020)" checked="Qt::Checked" expanded="1" source="./lsi_molave_2020_10_26_28_utm48n.tif" providerKey="gdal">
@@ -45,7 +45,7 @@
     <maplayer type="raster" autoRefreshEnabled="0">
       <id>lithology_score</id>
       <datasource>./lithology_score_utm48n.tif</datasource>
-      <layername>Điểm Địa chất / Đá (1–5)</layername>
+      <layername>Điểm thạch học mô phỏng (1–5)</layername>
       <provider>gdal</provider>
       <srs>
         <spatialrefsys>
@@ -93,7 +93,7 @@
     <maplayer type="vector" geometry="Polygon" autoRefreshEnabled="0">
       <id>lithology_vec</id>
       <datasource>./lithology_tra_leng.gpkg</datasource>
-      <layername>Ranh giới Thạch học (Polygon)</layername>
+      <layername>Vùng thạch học mô phỏng</layername>
       <provider encoding="UTF-8">ogr</provider>
       <srs>
         <spatialrefsys>
