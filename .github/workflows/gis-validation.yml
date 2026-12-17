@@ -1,0 +1,48 @@
+name: GIS pipeline validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: dia_chat_mo_hinh/requirements.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r dia_chat_mo_hinh/requirements.txt
+      - name: Download shared terrain and rainfall rasters
+        run: python prepare_inputs.py
+      - name: Compile Python modules
+        run: python -m compileall -q shared dia_chat_mo_hinh
+      - name: Execute GIS pipeline
+        run: python dia_chat_mo_hinh/run.py
+      - name: Validate generated GIS outputs
+        run: python tests/validate_outputs.py
+      - name: Upload GIS outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: terraguard3d-gis-outputs
+          path: |
+            dia_chat_mo_hinh/outputs/
+          if-no-files-found: warn
+          retention-days: 14
