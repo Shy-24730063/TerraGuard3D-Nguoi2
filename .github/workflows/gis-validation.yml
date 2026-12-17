@@ -44,7 +44,7 @@ jobs:
       - name: Load project with QGIS (headless)
         env:
           QT_QPA_PLATFORM: offscreen
-        run: sudo -E /usr/bin/python3 tests/validate_qgis_project.py
+        run: sudo env QT_QPA_PLATFORM=offscreen PYTHONPATH=/usr/share/qgis/python:/usr/share/qgis/python/plugins /usr/bin/python3 tests/validate_qgis_project.py
       - name: Commit validated data and GIS deliverables
         if: success()
         run: |
