@@ -1,33 +1,35 @@
-# TerraGuard3D –  Địa chất và mô hình
+# TerraGuard3D – Trà Leng
 
-**Đề tài:** Ứng dụng GIS 3D trong đánh giá nguy cơ sạt lở đất và cảnh báo thiên tai tại khu vực Nam Trà My, Quảng Nam.
+Đồ án GIS 3D về đánh giá sàng lọc nguy cơ sạt lở tại Trà Leng, huyện Nam Trà My, tỉnh Quảng Nam.
 
-Repository này lưu trữ phần báo cáo của thành viên 2: tổng hợp tài liệu địa chất khu vực Trà Leng, phân nhóm thạch học tham khảo, giải thích điểm số và trình bày phương pháp tích hợp yếu tố địa chất với độ dốc và lượng mưa.
+## Phạm vi dự án
 
-## Trạng thái bàn giao
+- Chuẩn lưới raster: EPSG:32648, pixel 30 m, kích thước 382 × 375.
+- Dữ liệu địa hình: DEM, độ dốc và raster điểm độ dốc.
+- Dữ liệu vật liệu nền: lớp thạch học mô phỏng để kiểm thử quy trình.
+- Dữ liệu mưa: hai giai đoạn tháng 10/2020.
+- Phương pháp tích hợp: chồng xếp đa tiêu chí theo trọng số.
 
-**Hoàn thành báo cáo thuyết minh phần Người 2.**
+## Thành phần chính
 
-- Đã tổng hợp 5 nhóm thạch học được tài liệu địa chất khu vực mô tả.
-- Đã lập bảng đối chiếu và điểm tham khảo 3/5, kèm giải thích và giới hạn dữ liệu.
-- Đã hoàn thiện báo cáo và mô tả công thức chồng xếp ba yếu tố.
-- Theo phạm vi đồ án đã thống nhất, không tiếp tục thu thập hoặc số hóa bản đồ địa chất gốc.
+- [Mô hình địa chất và chồng xếp đa tiêu chí](dia_chat_mo_hinh/README.md)
+- [Báo cáo kỹ thuật](dia_chat_mo_hinh/bao_cao_ky_thuat.md)
+- [Chuẩn lưới không gian](shared/grid_contract.py)
+- [Dữ liệu địa hình đầu vào](data/terrain/README.md)
+- [Dữ liệu lượng mưa đầu vào](data/rainfall/README.md)
 
-**Giới hạn cần ghi rõ:** chưa có polygon/raster địa chất thực tế; điểm 3/5 là mức trung tính tham khảo, không phải kết quả khảo sát địa kỹ thuật. Không tuyên bố đã chạy mô hình ba raster thực nghiệm nếu chưa có đủ đầu vào đã căn chỉnh và log kiểm thử.
+## Chuẩn bị và chạy
 
-## Tài liệu chính
+Từ thư mục gốc repository, chạy:
 
-- [Báo cáo hoàn chỉnh phần Người 2](06_BAO_CAO/bao_cao_hoan_chinh_nguoi_2.md)
-- [Thuyết minh tóm tắt phần Người 2](06_BAO_CAO/thuyet_minh_nguoi_2.md)
-- [Bảng đối chiếu thạch học và điểm tham khảo](03_BANG_DIEM_TRONG_SO/bang_diem_dia_chat_du_thao.md)
-- [Bảng CSV đối chiếu Lithology](03_BANG_DIEM_TRONG_SO/mau_bang_doi_chieu_lithology.csv)
-- [Trọng số và công thức mô hình](03_BANG_DIEM_TRONG_SO/trong_so_va_cong_thuc.md)
-- [Đặc tả QGIS Graphical Modeler](04_MO_HINH_QGIS/dac_ta_modeler.md)
+```bash
+python prepare_inputs.py
+pip install -r dia_chat_mo_hinh/requirements.txt
+python dia_chat_mo_hinh/run.py
+```
 
-## Công cụ và quy ước
+Có thể mở `dia_chat_mo_hinh/outputs/mo_hinh_mcda_qgis.qgs` trong QGIS Desktop và nạp `dia_chat_mo_hinh/outputs/landslide_mcda_3layers.model3` trong Processing Modeler.
 
-- QGIS Desktop, thao tác bằng giao diện; không sử dụng SQL/PostgreSQL.
-- Công thức mô hình: LSI = Ws × S + Wl × L + Wr × R, với tổng trọng số bằng 1.
-- LSI là chỉ số sàng lọc tương đối, không phải xác suất sạt lở.
+## Giới hạn dữ liệu
 
-Repository này là phần báo cáo Người 2; không chỉnh sửa dữ liệu trong repository Người 1.
+Lớp thạch học hiện có được tạo mô phỏng từ DEM và độ dốc, không phải bản đồ địa chất khảo sát hoặc polygon số hóa từ bản đồ địa chất gốc. Raster mưa mẫu dùng để kiểm thử pipeline. Trọng số 0,40/0,30/0,30 là bộ trọng số kịch bản; CR=0 được suy ra từ ma trận tỷ lệ tạo trực tiếp từ vector trọng số, không phải đánh giá chuyên gia độc lập. LSI là chỉ số sàng lọc tương đối, không phải xác suất sạt lở.
