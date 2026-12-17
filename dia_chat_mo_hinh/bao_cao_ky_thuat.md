@@ -225,5 +225,4 @@ Quy trình đã thiết lập được cấu trúc dữ liệu, chuẩn lưới 
 1. TerraGuard3D, dữ liệu địa hình và lưới không gian: https://github.com/ThinhNgo96/TerraGuard3D/tree/main/nguoi_1_dia_hinh_3d/outputs
 2. TerraGuard3D, cấu hình lớp thạch học và sản phẩm mô hình tham chiếu: https://github.com/ThinhNgo96/TerraGuard3D/tree/main/nguoi_2_dia_chat_mo_hinh
 3. TerraGuard3D, dữ liệu mưa và sản phẩm tham chiếu: https://github.com/ThinhNgo96/TerraGuard3D/tree/main/nguoi_3_mua_sat_lo/outputs
-4. ISRIC, SoilGrids: https://soilgrids.org/
 5. QGIS Documentation: https://docs.qgis.org/
