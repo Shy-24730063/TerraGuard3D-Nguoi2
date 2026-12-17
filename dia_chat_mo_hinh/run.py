@@ -241,7 +241,7 @@ def write_scoring_docs(lith_classes: list[dict], weights: dict[str, float], cr: 
 **Công thức chồng lớp (Map Algebra – IE402 Ch8):**
 $$LSI = {weights['slope']:.2f} \\times \\text{{Điểm Độ dốc}} + {weights['lithology']:.2f} \\times \\text{{Điểm Đá (Lithology)}} + {weights['rain']:.2f} \\times \\text{{Điểm Mưa 3 ngày}}$$
 
-- **CR của ma trận tỷ lệ suy ra từ vector trọng số:** `{cr:.4f}` (`< 0.10` — đạt chuẩn nhất quán)
+- **CR của ma trận tỷ lệ suy ra từ vector trọng số:** `{cr:.4f}`. CR được suy ra từ ma trận tỷ lệ tạo trực tiếp từ vector trọng số; đây không phải kiểm định độc lập từ đánh giá chuyên gia.
 - **Tham chiếu độ sét SoilGrids:** `{clay_pct}%` ({soil_src})
 
 ## 1. Trọng số 3 lớp nhân tố (đọc từ `inputs/ahp_weights.csv`)
@@ -283,8 +283,8 @@ def main(refresh: bool = False) -> None:
     lith_classes, weights = load_or_seed_inputs(cfg)
 
     dem, grid = load_master_dem()
-    slope_deg, _ = read_utm_geotiff(NGUOI_1_DIR / "outputs" / "slope_deg_utm48n.tif")
-    slope_score, _ = read_utm_geotiff(NGUOI_1_DIR / "outputs" / "slope_score_utm48n.tif")
+    slope_deg, _ = read_utm_geotiff(TERRAIN_DIR / "outputs" / "slope_deg_utm48n.tif")
+    slope_score, _ = read_utm_geotiff(TERRAIN_DIR / "outputs" / "slope_score_utm48n.tif")
 
     print("[TerraGuard3D] 1/4 Đọc inputs/lithology_rules.csv & tạo raster điểm đá (1–5)...", flush=True)
     clay_pct, soil_src = fetch_or_load_soil_clay(refresh=refresh)
@@ -305,8 +305,8 @@ def main(refresh: bool = False) -> None:
     write_scoring_docs(lith_classes, weights, cr, clay_pct, soil_src)
     write_qgis_mcda_model3(OUT_DIR / "landslide_mcda_3layers.model3", weights)
 
-    molave_rain_path = NGUOI_3_DIR / "outputs" / "rain_score_2020_10_26_28_molave_utm48n.tif"
-    dry_rain_path = NGUOI_3_DIR / "outputs" / "rain_score_2020_10_22_24_it_mua_utm48n.tif"
+    molave_rain_path = RAINFALL_DIR / "outputs" / "rain_score_2020_10_26_28_molave_utm48n.tif"
+    dry_rain_path = RAINFALL_DIR / "outputs" / "rain_score_2020_10_22_24_it_mua_utm48n.tif"
     qgis_layers = [
         {"id": "lithology_score", "name": "Điểm Địa chất / Đá (1–5)", "path": "./lithology_score_utm48n.tif", "kind": "raster", "visible": False, "ramp": "score5"},
         {"id": "lsi_mock", "name": "LSI Chạy thử (Mưa mẫu)", "path": "./lsi_mock_test_utm48n.tif", "kind": "raster", "visible": True, "ramp": "lsi"},
@@ -314,7 +314,7 @@ def main(refresh: bool = False) -> None:
     ]
 
     if molave_rain_path.exists() and dry_rain_path.exists():
-        print("[TerraGuard3D] 4/4 Chạy mô hình trên 2 kỳ mưa thực tế từ Người 3 (Molave vs Ít mưa)...", flush=True)
+        print("[TerraGuard3D] 4/4 Chạy mô hình trên 2 kỳ mưa thực tế từ hai giai đoạn mưa tham chiếu (Molave và kỳ ít mưa)...", flush=True)
         molave_r, _ = read_utm_geotiff(molave_rain_path)
         dry_r, _ = read_utm_geotiff(dry_rain_path)
         lsi_molave = run_weighted_overlay(slope_score, lith_score, molave_r, weights)
@@ -332,7 +332,7 @@ def main(refresh: bool = False) -> None:
         json.dumps({"study_area": "Trà Leng – Nam Trà My, Quảng Nam", "crs": grid["crs"], "width": grid["width"], "height": grid["height"], "pixel_size_m": 30.0, "ahp_weights": weights, "derived_consistency_ratio": cr, "consistency_ratio_note": "CR=0 is a mathematical consequence of constructing the pairwise matrix from the weight ratios; it is not an independent expert-consistency validation.", "clay_pct": clay_pct, "soil_source": soil_src, "lithology_data_status": "SIMULATED_FROM_DEM_AND_SLOPE_NOT_FIELD_MAPPED_GEOLOGY", "rainfall_test_status": "MOCK_AND_REFERENCE_PERIODS", "lithology_classes": lith_classes}, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
-    print(f"[TerraGuard3D] Hoàn thành! AHP CR={cr} | Soil clay={clay_pct}% ({soil_src})")
+    print(f"[TerraGuard3D] Hoàn thành! CR suy ra={cr} | Soil clay={clay_pct}% ({soil_src})")
 
 
 if __name__ == "__main__":
