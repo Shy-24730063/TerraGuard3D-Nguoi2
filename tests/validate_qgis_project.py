@@ -1,5 +1,11 @@
 import os
+import sys
 from pathlib import Path
+
+# Ubuntu packages QGIS Processing as a system plugin, outside Python's default path.
+for plugin_path in ("/usr/share/qgis/python", "/usr/share/qgis/python/plugins"):
+    if plugin_path not in sys.path:
+        sys.path.append(plugin_path)
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
