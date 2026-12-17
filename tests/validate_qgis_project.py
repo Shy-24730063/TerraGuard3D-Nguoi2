@@ -3,13 +3,15 @@ from pathlib import Path
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-from qgis.core import QgsApplication, QgsProject
+from qgis.core import QgsApplication, QgsProject, QgsProcessingModelAlgorithm
+from processing.core.Processing import Processing
 
 root = Path(__file__).resolve().parents[1]
 project_path = root / "dia_chat_mo_hinh" / "outputs" / "mo_hinh_mcda_qgis.qgs"
 
 app = QgsApplication([], False)
 app.initQgis()
+Processing.initialize()
 try:
     project = QgsProject.instance()
     if not project.read(str(project_path)):
@@ -20,6 +22,12 @@ try:
     invalid = [layer.name() for layer in layers if not layer.isValid()]
     if invalid:
         raise RuntimeError("Invalid QGIS project layers: " + ", ".join(invalid))
-    print(f"PASS: QGIS loaded project and {len(layers)} layers are valid.")
+    model_path = root / "dia_chat_mo_hinh" / "outputs" / "landslide_mcda_3layers.model3"
+    model = QgsProcessingModelAlgorithm()
+    if not model.fromFile(str(model_path)):
+        raise RuntimeError(f"QGIS could not parse Processing model: {model_path}")
+    if not model.validate():
+        raise RuntimeError("QGIS loaded the Processing model but validation failed")
+    print(f"PASS: QGIS loaded project ({len(layers)} valid layers) and validated the 3-factor Processing model.")
 finally:
     app.exitQgis()
