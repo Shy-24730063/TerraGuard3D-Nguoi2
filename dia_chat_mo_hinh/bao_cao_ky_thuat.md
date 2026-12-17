@@ -71,7 +71,7 @@ Cấu hình mô hình hiện có bốn mã lớp:
 
 **Giới hạn bắt buộc:** script tạo các vùng lớp bằng cách làm trơn DEM, chia phân vị cao độ và áp dụng ngưỡng độ dốc. Sau đó, các vùng được gán nhãn theo bốn mã cấu hình. Do đó, polygon và raster thạch học hiện tại là dữ liệu mô phỏng để kiểm thử pipeline. Các mã trên không xác nhận sự hiện diện, vị trí hay ranh giới thực tế của các thành tạo địa chất tại từng pixel. Điểm 2–5 là điểm kịch bản, không phải kết quả đo cơ lý hoặc đánh giá địa kỹ thuật.
 
-Giá trị độ sét 38,1% được lưu như thông tin mẫu tham chiếu SoilGrids. Trong script hiện tại, giá trị này được ghi vào metadata; không được sử dụng như một raster độ sét theo pixel để phân loại thạch học.
+Không sử dụng giá trị độ sét mẫu để suy luận hoặc phân loại thạch học. Thành phần đất và đá là các thuộc tính khác nhau; mô hình hiện tại không có raster độ sét theo pixel.
 
 ## CHƯƠNG 3. PHƯƠNG PHÁP PHÂN TÍCH
 
