@@ -39,6 +39,8 @@ reference_path = TERRAIN / "dem_tra_leng_utm48n.tif"
 with rasterio.open(reference_path) as ref:
     ref_signature = (ref.crs, ref.width, ref.height, ref.transform)
     assert ref.width == 382 and ref.height == 375
+    assert ref.crs.to_epsg() == 32648
+    assert abs(ref.transform.a) == 30 and abs(ref.transform.e) == 30
 for folder in (TERRAIN, RAIN, OUT):
     for path in folder.glob("*.tif"):
         with rasterio.open(path) as ds:
@@ -65,7 +67,10 @@ assert set(gdf["data_status"]) == {"SIMULATED_FROM_DEM_AND_SLOPE"}
 qgs_path = OUT / "mo_hinh_mcda_qgis.qgs"
 qgs_root = ET.parse(qgs_path).getroot()
 datasources = [e.text for e in qgs_root.findall(".//projectlayers/maplayer/datasource")]
-assert datasources, "QGIS project has no layers"
+assert len(datasources) >= 10, f"QGIS project should contain the full source/output layer stack; found {len(datasources)}"
+assert any("../../data/terrain/outputs/dem_tra_leng_utm48n.tif" in x for x in datasources)
+assert any("../../data/rainfall/outputs/rain_score_2020_10_26_28_molave_utm48n.tif" in x for x in datasources)
+assert not any("Người 1" in x or "Người 2" in x or "Người 3" in x for x in datasources)
 for source in datasources:
     resolved = (OUT / source).resolve()
     assert resolved.exists(), f"Broken QGIS project source: {source} -> {resolved}"
