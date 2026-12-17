@@ -1,0 +1,9 @@
+numpy
+rasterio
+geopandas
+matplotlib
+scipy
+shapely
+httpx
+certifi
+pyproj
