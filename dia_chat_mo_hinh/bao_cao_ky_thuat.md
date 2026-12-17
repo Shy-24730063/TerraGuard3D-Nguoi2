@@ -38,3 +38,15 @@ Các tệp đầu ra trong thư mục `outputs/` là sản phẩm của pipeline
 ## 6. Kết luận
 
 Quy trình hiện tại minh họa được cấu trúc dữ liệu, chuẩn lưới raster, cách gán điểm, công thức chồng xếp và cách xuất sản phẩm GIS. Độ tin cậy của kết quả phụ thuộc vào việc thay thế lớp thạch học mô phỏng, xác minh trọng số và kiểm định độc lập bằng điểm sạt lở thực tế.
+
+## 7. Hình ảnh minh họa từ bộ kết quả tham chiếu
+
+### Kết quả chạy thử với raster mưa mẫu
+
+![Bản đồ LSI chạy thử](https://raw.githubusercontent.com/ThinhNgo96/TerraGuard3D/main/nguoi_2_dia_chat_mo_hinh/outputs/lsi_mock_test_map.png)
+
+### So sánh hai giai đoạn mưa
+
+![Bản đồ so sánh hai giai đoạn](https://raw.githubusercontent.com/ThinhNgo96/TerraGuard3D/main/nguoi_2_dia_chat_mo_hinh/outputs/lsi_so_sanh_2_ky_map.png)
+
+Các hình là kết quả tham chiếu của pipeline mô phỏng; không phải bản đồ nguy cơ đã được kiểm chứng thực địa.
