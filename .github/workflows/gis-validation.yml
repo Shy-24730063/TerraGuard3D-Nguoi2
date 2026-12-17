@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   run-pipeline:
@@ -45,12 +45,26 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
         run: sudo -E /usr/bin/python3 tests/validate_qgis_project.py
+      - name: Commit validated data and GIS deliverables
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/terrain/outputs data/rainfall/outputs dia_chat_mo_hinh/outputs
+          if git diff --cached --quiet; then
+            echo "No generated changes to commit."
+          else
+            git commit -m "Add validated GIS outputs and shared input rasters"
+            git push
+          fi
       - name: Upload GIS outputs
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: terraguard3d-gis-outputs
           path: |
+            data/terrain/outputs/
+            data/rainfall/outputs/
             dia_chat_mo_hinh/outputs/
           if-no-files-found: warn
           retention-days: 14
