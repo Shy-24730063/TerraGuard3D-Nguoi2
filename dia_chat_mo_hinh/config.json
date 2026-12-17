@@ -1,13 +1,8 @@
 {
   "study_area": "Trà Leng – Nam Trà My, Quảng Nam",
-  "ahp_weights": {
-    "slope": 0.40,
-    "lithology": 0.30,
-    "rain": 0.30
-  },
   "lsi_thresholds": {
     "low_max": 2.2,
-    "moderate_max": 3.0,
+    "moderate_max": 3,
     "high_max": 3.8
   },
   "lithology_classes": [
@@ -35,5 +30,10 @@
       "score": 5,
       "description": "Đất đá dập vỡ mạnh, liên kết yếu, tập trung dọc đới đứt gãy và sườn dốc đứng"
     }
-  ]
+  ],
+  "factor_weights": {
+    "slope": 0.4,
+    "lithology": 0.3,
+    "rain": 0.3
+  }
 }
