@@ -1,0 +1,40 @@
+{
+  "study_area": "Trà Leng – Nam Trà My, Quảng Nam",
+  "crs": "EPSG:32648",
+  "width": 382,
+  "height": 375,
+  "pixel_size_m": 30,
+  "ahp_weights": {
+    "slope": 0.4,
+    "lithology": 0.3,
+    "rain": 0.3
+  },
+  "derived_consistency_ratio": 0,
+  "consistency_ratio_note": "CR=0 is produced by deriving the pairwise matrix directly from the supplied weight ratios; it is not an independent expert-consistency validation.",
+  "clay_pct": 38.1,
+  "soil_source": "ISRIC SoilGrids 2.0 (Regional Survey Baseline)",
+  "lithology_data_status": "SIMULATED_FROM_DEM_AND_SLOPE_NOT_FIELD_MAPPED_GEOLOGY",
+  "rainfall_test_status": "MOCK_AND_REFERENCE_PERIODS",
+  "lithology_classes": [
+    {
+      "code": "Q_al",
+      "name_vi": "Trầm tích sườn tích – aluvi thung lũng Sông Leng",
+      "score": 2
+    },
+    {
+      "code": "PR_kd",
+      "name_vi": "Đá phiến kết tinh hệ tầng Khâm Đức (nứt nẻ trung bình)",
+      "score": 3
+    },
+    {
+      "code": "PZ_bg",
+      "name_vi": "Granitoid phức hệ Bến Giằng – Quế Sơn phong hóa sâu",
+      "score": 4
+    },
+    {
+      "code": "FZ_tm",
+      "name_vi": "Đới dập vỡ kiến tạo – đứt gãy Trà My – Trà Leng",
+      "score": 5
+    }
+  ]
+}
