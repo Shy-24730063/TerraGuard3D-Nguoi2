@@ -161,7 +161,26 @@ def compute_ahp_cr(weights: dict[str, float]) -> float:
     return round(ci / 0.58, 4)
 
 
+def validate_weights(weights: dict[str, float]) -> None:
+    required = {"slope", "lithology", "rain"}
+    if set(weights) != required:
+        raise ValueError(f"Trọng số phải gồm đúng các yếu tố: {sorted(required)}")
+    if any(value < 0 for value in weights.values()):
+        raise ValueError("Trọng số không được âm.")
+    if not np.isclose(sum(weights.values()), 1.0, atol=1e-6):
+        raise ValueError(f"Tổng trọng số phải bằng 1, hiện tại là {sum(weights.values()):.6f}")
+
+
+def assert_grid_alignment(name: str, profile: dict, reference: dict) -> None:
+    for key in ("crs", "width", "height", "transform"):
+        if profile[key] != reference[key]:
+            raise ValueError(f"Raster {name} không khớp lưới chuẩn ở thuộc tính {key}: {profile[key]} != {reference[key]}")
+
+
 def run_weighted_overlay(slope_s: np.ndarray, lith_s: np.ndarray, rain_s: np.ndarray, weights: dict[str, float]) -> np.ndarray:
+    validate_weights(weights)
+    if not (slope_s.shape == lith_s.shape == rain_s.shape):
+        raise ValueError("Ba raster đầu vào phải có cùng kích thước.")
     total = weights["slope"] + weights["lithology"] + weights["rain"]
     lsi = (
         (weights["slope"] / total) * slope_s.astype(np.float32)
@@ -281,10 +300,17 @@ def main(refresh: bool = False) -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     cfg = json.loads((MODULE_DIR / "config.json").read_text(encoding="utf-8"))
     lith_classes, weights = load_or_seed_inputs(cfg)
+    validate_weights(weights)
+    if any(not 1 <= int(item["score"]) <= 5 for item in lith_classes):
+        raise ValueError("Điểm thạch học phải nằm trong khoảng 1–5.")
 
     dem, grid = load_master_dem()
-    slope_deg, _ = read_utm_geotiff(TERRAIN_DIR / "outputs" / "slope_deg_utm48n.tif")
-    slope_score, _ = read_utm_geotiff(TERRAIN_DIR / "outputs" / "slope_score_utm48n.tif")
+    slope_deg, slope_deg_profile = read_utm_geotiff(TERRAIN_DIR / "outputs" / "slope_deg_utm48n.tif")
+    slope_score, slope_score_profile = read_utm_geotiff(TERRAIN_DIR / "outputs" / "slope_score_utm48n.tif")
+    assert_grid_alignment("slope_deg", slope_deg_profile, grid)
+    assert_grid_alignment("slope_score", slope_score_profile, grid)
+    if slope_deg.shape != dem.shape or slope_score.shape != dem.shape:
+        raise ValueError("DEM, slope_deg và slope_score phải có cùng kích thước.")
 
     print("[TerraGuard3D] 1/4 Đọc inputs/lithology_rules.csv & tạo raster điểm đá (1–5)...", flush=True)
     clay_pct, soil_src = fetch_or_load_soil_clay(refresh=refresh)
@@ -315,8 +341,10 @@ def main(refresh: bool = False) -> None:
 
     if molave_rain_path.exists() and dry_rain_path.exists():
         print("[TerraGuard3D] 4/4 Chạy mô hình trên 2 kỳ mưa thực tế từ hai giai đoạn mưa tham chiếu (Molave và kỳ ít mưa)...", flush=True)
-        molave_r, _ = read_utm_geotiff(molave_rain_path)
-        dry_r, _ = read_utm_geotiff(dry_rain_path)
+        molave_r, molave_profile = read_utm_geotiff(molave_rain_path)
+        dry_r, dry_profile = read_utm_geotiff(dry_rain_path)
+        assert_grid_alignment("rain_molave", molave_profile, grid)
+        assert_grid_alignment("rain_dry", dry_profile, grid)
         lsi_molave = run_weighted_overlay(slope_score, lith_score, molave_r, weights)
         lsi_dry = run_weighted_overlay(slope_score, lith_score, dry_r, weights)
         save_utm_geotiff(OUT_DIR / "lsi_molave_2020_10_26_28_utm48n.tif", lsi_molave, grid, "float32")
