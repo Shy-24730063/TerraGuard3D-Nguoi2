@@ -33,3 +33,10 @@ Có thể mở `dia_chat_mo_hinh/outputs/mo_hinh_mcda_qgis.qgs` trong QGIS Deskt
 ## Giới hạn dữ liệu
 
 Lớp thạch học hiện có được tạo mô phỏng từ DEM và độ dốc, không phải bản đồ địa chất khảo sát hoặc polygon số hóa từ bản đồ địa chất gốc. Raster mưa mẫu dùng để kiểm thử pipeline. Trọng số 0,40/0,30/0,30 là bộ trọng số kịch bản; CR=0 được suy ra từ ma trận tỷ lệ tạo trực tiếp từ vector trọng số, không phải đánh giá chuyên gia độc lập. LSI là chỉ số sàng lọc tương đối, không phải xác suất sạt lở.
+
+
+## Kiểm thử và xác nhận trên máy
+
+- [Hướng dẫn kiểm tra và chạy QGIS Desktop](docs/kiem_tra_va_chay_qgis.md)
+- [Kiểm tra tự động các đầu ra GIS](tests/validate_outputs.py)
+- GitHub Actions: tab **Actions** → **GIS pipeline validation** → **Run workflow** để thực thi pipeline và tạo artifact đầu ra.
